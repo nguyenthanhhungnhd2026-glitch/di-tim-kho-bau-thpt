@@ -1,0 +1,6 @@
+{
+  "name": "Truy Tìm Kho Báu STEM Toán Học – THPT Nguyễn Hồng Đạo",
+  "description": "Trò chơi giáo dục STEM Toán học tương tác với 4 trạm thử thách: Lượng giác & Giải tam giác, Vịnh Đo đạc (thước ảo & Heron), Xưởng Tối ưu (đạo hàm) và Mật mã Caesar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
