@@ -181,15 +181,15 @@
       warningThresholdSeconds: 30, // Số giây cuối bắt đầu đổi màu đỏ & phát tiếng bíp cảnh báo
 
       // -----------------------------------------------------------------------
-      // CẤU HÌNH TRẠM 1: ĐẢO LƯỢNG GIÁC & GIẢI TAM GIÁC
+      // CẤU HÌNH TRẠM 1: ĐẢO LƯỢNG GIÁC & GIẢI TAM GIÁC (36 CÂU TOÁN 11 HK1 - KNTT)
       // -----------------------------------------------------------------------
       station1: {
         id: 1,
         name: "Đảo Lượng Giác & Giải Tam Giác",
         shortName: "Trạm 1",
-        subtitle: "Toán 10 & Toán 11 · Giải tam giác & Tiếp sức lượng giác",
+        subtitle: "Toán 11 HK1 (Kết nối tri thức) · Giải tam giác & Tiếp sức 3 mức độ",
         durationSeconds: 300, // 05:00
-        // Giai đoạn 1: Giải tam giác (Kết quả phải là số nguyên chẵn)
+        // Giai đoạn 1 mặc định (Câu 1) + Kho 6 câu Giai đoạn 1 (Kết quả số nguyên chẵn)
         phase1: {
           title: "Giai đoạn 1: Giải tam giác (Tìm chìa khóa số chẵn)",
           promptHTML: `Cho tam giác $ABC$ có cạnh $b = 6\\text{ cm}$, cạnh $c = 10\\text{ cm}$ và góc $\\widehat{A} = 60^\\circ$. Hãy tính giá trị của biểu thức $a^2 - 36$.`,
@@ -199,12 +199,92 @@
           hints: [
             "Bước 1 (Phân tích đề): Xác định các dữ kiện đã cho của tam giác $ABC$: hai cạnh $b = 6\\text{ cm}$, $c = 10\\text{ cm}$ và góc xen giữa $\\widehat{A} = 60^\\circ$.",
             "Bước 2 (Công thức): Áp dụng Định lý Côsin trong tam giác $ABC$: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
-            "Bước 3 (Tính toán): Thay $b = 6$, $c = 10$, $\\cos 60^\\circ = \\frac{1}{2}$ để tính $a^2$, rồi lấy $a^2 - 36$ (kết quả là một số nguyên chẵn)."
+            "Bước 3 (Tính toán): Thay $b = 6$, $c = 10$, $\\cos 60^\\circ = \\frac{1}{2}$ để tính $a^2 = 36 + 100 - 60 = 76$, rồi lấy $a^2 - 36 = 40$ (số nguyên chẵn)."
           ]
         },
-        // Giai đoạn 2: 3 thử thách nối tiếp (Làm đúng câu trước mới mở câu sau)
+        phase1Bank: [
+          {
+            title: "Giai đoạn 1: Giải tam giác (Tìm chìa khóa số chẵn)",
+            level: "Giải tam giác · Tìm chìa khóa",
+            promptHTML: `Cho tam giác $ABC$ có cạnh $b = 6\\text{ cm}$, cạnh $c = 10\\text{ cm}$ và góc $\\widehat{A} = 60^\\circ$. Hãy tính giá trị của biểu thức $a^2 - 36$.`,
+            answer: 40,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1 (Phân tích đề): Xác định hai cạnh $b = 6\\text{ cm}$, $c = 10\\text{ cm}$ và góc xen giữa $\\widehat{A} = 60^\\circ$.",
+              "Bước 2 (Công thức): Áp dụng Định lý Côsin: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
+              "Bước 3 (Tính toán): $a^2 = 6^2 + 10^2 - 2\\cdot 6\\cdot 10\\cdot\\frac{1}{2} = 76 \\implies a^2 - 36 = 40$."
+            ]
+          },
+          {
+            title: "Giai đoạn 1: Cấp số cộng (Tìm chìa khóa số chẵn)",
+            level: "Toán 11 HK1 · Cấp số cộng",
+            promptHTML: `Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = 4$ và công sai $d = 3$. Hãy tính giá trị của số hạng $u_5$.`,
+            answer: 16,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1: Nhớ công thức số hạng tổng quát của cấp số cộng: $u_n = u_1 + (n - 1)d$.",
+              "Bước 2: Thay $n = 5$, $u_1 = 4$ và $d = 3$ vào công thức.",
+              "Bước 3: Ta có $u_5 = 4 + (5 - 1)\\cdot 3 = 4 + 12 = 16$."
+            ]
+          },
+          {
+            title: "Giai đoạn 1: Cấp số nhân (Tìm chìa khóa số chẵn)",
+            level: "Toán 11 HK1 · Cấp số nhân",
+            promptHTML: `Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 2$ và công bội $q = 2$. Tính tổng $3$ số hạng đầu tiên $S_3 = u_1 + u_2 + u_3$.`,
+            answer: 14,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1: Dùng công thức $u_n = u_1 \\cdot q^{n-1}$ hoặc công thức tổng $S_n = u_1\\frac{q^n - 1}{q - 1}$.",
+              "Bước 2: Tính $u_2 = 2\\cdot 2 = 4$, $u_3 = 2\\cdot 2^2 = 8$.",
+              "Bước 3: Cộng lại được $S_3 = 2 + 4 + 8 = 14$."
+            ]
+          },
+          {
+            title: "Giai đoạn 1: Hàm số lượng giác (Tìm chìa khóa số chẵn)",
+            level: "Toán 11 HK1 · Hàm số lượng giác",
+            promptHTML: `Cho hàm số $y = 5\\sin\\left(2x + \\frac{\\pi}{3}\\right) + 7$. Tính tổng giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ của hàm số trên $\\mathbb{R}$ (tức $M + m$).`,
+            answer: 14,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1: Vì $-1 \\le \\sin\\left(2x + \\frac{\\pi}{3}\\right) \\le 1$ với mọi $x \\in \\mathbb{R}$.",
+              "Bước 2: Suy ra $M = 5\\cdot 1 + 7 = 12$ và $m = 5\\cdot(-1) + 7 = 2$.",
+              "Bước 3: Tổng $M + m = 12 + 2 = 14$."
+            ]
+          },
+          {
+            title: "Giai đoạn 1: Giới hạn dãy số (Tìm chìa khóa số chẵn)",
+            level: "Toán 11 HK1 · Giới hạn dãy số",
+            promptHTML: `Biết giới hạn $\\lim_{n \\to +\\infty} \\frac{12n + 5}{3n - 1} = a$. Hãy tính giá trị biểu thức $P = 2a + 10$.`,
+            answer: 18,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1: Chia cả tử và mẫu của phân thức cho $n$: $\\frac{12 + \\frac{5}{n}}{3 - \\frac{1}{n}}$.",
+              "Bước 2: Khi $n \\to +\\infty$ thì $\\frac{5}{n} \\to 0$ và $\\frac{1}{n} \\to 0$, suy ra $a = \\frac{12}{3} = 4$.",
+              "Bước 3: Thay $a = 4$ vào $P = 2a + 10 = 2\\cdot 4 + 10 = 18$."
+            ]
+          },
+          {
+            title: "Giai đoạn 1: Mẫu số liệu ghép nhóm (Tìm chìa khóa số chẵn)",
+            level: "Toán 11 HK1 · Thống kê ghép nhóm",
+            promptHTML: `Một mẫu số liệu ghép nhóm gồm $3$ nhóm $[10; 20)$, $[20; 30)$, $[30; 40)$ có tần số lần lượt là $4$, $6$ và $10$. Tính cỡ mẫu $n$ của mẫu số liệu trên.`,
+            answer: 20,
+            requireEven: true,
+            unitLabel: "giá trị số nguyên chẵn",
+            hints: [
+              "Bước 1: Cỡ mẫu $n$ bằng tổng tần số của tất cả các nhóm trong bảng số liệu.",
+              "Bước 2: Cộng lần lượt các tần số: $n = n_1 + n_2 + n_3$.",
+              "Bước 3: $n = 4 + 6 + 10 = 20$."
+            ]
+          }
+        ],
+        // Giai đoạn 2 mặc định (3 câu cũ) + Kho 30 câu Toán 11 HK1 KNTT (10 Nhận biết + 10 Thông hiểu + 10 Vận dụng)
         phase2: {
-          title: "Giai đoạn 2: Tiếp sức Lượng giác (3 thử thách nối tiếp)",
+          title: "Giai đoạn 2: Tiếp sức Toán 11 HK1 (3 thử thách nối tiếp)",
           questions: [
             {
               index: 1,
@@ -214,7 +294,7 @@
               hints: [
                 "Bước 1: Nhớ lại bảng giá trị lượng giác của các góc đặc biệt $30^\\circ$ và $60^\\circ$.",
                 "Bước 2: Ta có $\\sin 30^\\circ = \\frac{1}{2}$ và $\\cos 60^\\circ = \\frac{1}{2}$.",
-                "Bước 3: Cộng hai giá trị lại để tìm $P$."
+                "Bước 3: Cộng hai giá trị lại: $P = \\frac{1}{2} + \\frac{1}{2} = 1$."
               ]
             },
             {
@@ -223,20 +303,328 @@
               promptHTML: "Tìm số nghiệm của phương trình $\\sin x = \\frac{1}{2}$ trên đoạn $[0; 2\\pi]$.",
               answer: 2,
               hints: [
-                "Bước 1: Đoạn $[0; 2\\pi]$ tương ứng đúng 1 vòng quay ngược chiều kim đồng hồ trên đường tròn lượng giác.",
-                "Bước 2: Đường thẳng $y = \\frac{1}{2}$ nằm giữa $0$ và $1$ cắt đường tròn lượng giác tại bao nhiêu điểm?",
-                "Bước 3: Các nghiệm thuộc $[0; 2\\pi]$ là $x = \\frac{\\pi}{6}$ và $x = \\frac{5\\pi}{6}$. Đếm số nghiệm."
+                "Bước 1: Đoạn $[0; 2\\pi]$ tương ứng đúng $1$ vòng quay ngược chiều kim đồng hồ trên đường tròn lượng giác.",
+                "Bước 2: Đường thẳng $y = \\frac{1}{2}$ nằm giữa $0$ và $1$ cắt đường tròn lượng giác tại $2$ điểm phân biệt.",
+                "Bước 3: Các nghiệm thuộc $[0; 2\\pi]$ là $x = \\frac{\\pi}{6}$ và $x = \\frac{5\\pi}{6}$. Vậy có $2$ nghiệm."
               ]
             },
             {
               index: 3,
-              level: "Toán 10 · Vận dụng",
+              level: "Toán 11 · Vận dụng",
               promptHTML: "Tính diện tích $\\triangle ABC$ biết $b = 6\\text{ cm}$, $c = 10\\text{ cm}$ và $\\widehat{A} = 30^\\circ$ (đơn vị $\\text{cm}^2$).",
               answer: 15,
               hints: [
                 "Bước 1: Nhớ công thức tính diện tích tam giác khi biết hai cạnh và góc xen giữa: $S = \\frac{1}{2}bc\\sin A$.",
                 "Bước 2: Thay $b = 6$, $c = 10$ và $\\sin 30^\\circ = \\frac{1}{2}$ vào công thức.",
-                "Bước 3: Thực hiện phép nhân $S = \\frac{1}{2} \\cdot 6 \\cdot 10 \\cdot \\frac{1}{2}$."
+                "Bước 3: Thực hiện phép nhân $S = \\frac{1}{2} \\cdot 6 \\cdot 10 \\cdot \\frac{1}{2} = 15$."
+              ]
+            }
+          ]
+        },
+        phase2Bank: {
+          nhanBiet: [
+            {
+              level: "Toán 11 · Nhận biết (Chương I)",
+              promptHTML: "Tính giá trị biểu thức lượng giác: $P = \\sin 30^\\circ + \\cos 60^\\circ$.",
+              answer: 1,
+              hints: [
+                "Bước 1: Nhớ lại giá trị lượng giác góc đặc biệt: $\\sin 30^\\circ = \\frac{1}{2}$ và $\\cos 60^\\circ = \\frac{1}{2}$.",
+                "Bước 2: Thay vào biểu thức: $P = \\frac{1}{2} + \\frac{1}{2}$.",
+                "Bước 3: Kết quả $P = 1$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương I)",
+              promptHTML: "Đổi số đo góc lượng giác $\\alpha = \\frac{2\\pi}{3}$ (radian) sang đơn vị độ (chỉ nhập phần số).",
+              answer: 120,
+              hints: [
+                "Bước 1: Công thức đổi từ radian sang độ là $\\alpha^\\circ = \\alpha\\cdot\\frac{180^\\circ}{\\pi}$.",
+                "Bước 2: Thay $\\alpha = \\frac{2\\pi}{3}$ vào ta được $\\frac{2\\pi}{3}\\cdot\\frac{180^\\circ}{\\pi}$.",
+                "Bước 3: Rút gọn $\\pi$ và tính $\\frac{2\\cdot 180}{3} = 120^\\circ$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương I)",
+              promptHTML: "Tính giá trị biểu thức lượng giác: $A = \\cos 0^\\circ + \\sin 90^\\circ + \\cos 180^\\circ$.",
+              answer: 1,
+              hints: [
+                "Bước 1: Dùng đường tròn lượng giác xác định các giá trị đặc biệt: $\\cos 0^\\circ = 1$, $\\sin 90^\\circ = 1$, $\\cos 180^\\circ = -1$.",
+                "Bước 2: Thay vào biểu thức $A = 1 + 1 + (-1)$.",
+                "Bước 3: Thu được $A = 1$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương I)",
+              promptHTML: "Tìm chu kì tuần hoàn nhỏ nhất $T$ của hàm số $y = \\cos\\left(\\frac{2\\pi}{5}x\\right)$.",
+              answer: 5,
+              hints: [
+                "Bước 1: Hàm số $y = \\cos(\\omega x)$ có chu kì tuần hoàn nhỏ nhất là $T = \\frac{2\\pi}{|\\omega|}$.",
+                "Bước 2: Ở đây $\\omega = \\frac{2\\pi}{5}$.",
+                "Bước 3: Tính $T = \\frac{2\\pi}{2\\pi/5} = 5$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương II)",
+              promptHTML: "Cho dãy số $(u_n)$ có số hạng tổng quát $u_n = 3n - 2$ với $n \\ge 1$. Tính số hạng thứ $4$ ($u_4$).",
+              answer: 10,
+              hints: [
+                "Bước 1: Để tìm $u_4$, thay trực tiếp $n = 4$ vào công thức $u_n = 3n - 2$.",
+                "Bước 2: $u_4 = 3\\cdot 4 - 2$.",
+                "Bước 3: Kết quả $u_4 = 10$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương II)",
+              promptHTML: "Cho cấp số cộng $(u_n)$ có số hạng đầu $u_1 = -3$ và công sai $d = 5$. Tính giá trị số hạng $u_3$.",
+              answer: 7,
+              hints: [
+                "Bước 1: Công thức số hạng tổng quát của cấp số cộng: $u_n = u_1 + (n - 1)d$.",
+                "Bước 2: Với $n = 3$, ta có $u_3 = u_1 + 2d = -3 + 2\\cdot 5$.",
+                "Bước 3: Kết quả $u_3 = 7$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương II)",
+              promptHTML: "Cho cấp số nhân $(u_n)$ có số hạng đầu $u_1 = 2$ và công bội $q = 3$. Tính giá trị số hạng $u_3$.",
+              answer: 18,
+              hints: [
+                "Bước 1: Công thức số hạng tổng quát của cấp số nhân: $u_n = u_1 \\cdot q^{n-1}$.",
+                "Bước 2: Thay $n = 3$, $u_1 = 2$, $q = 3$: $u_3 = 2\\cdot 3^2$.",
+                "Bước 3: Kết quả $u_3 = 2\\cdot 9 = 18$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương III)",
+              promptHTML: "Trong một bảng mẫu số liệu ghép nhóm, nhóm $[20; 30)$ có giá trị đại diện bằng bao nhiêu?",
+              answer: 25,
+              hints: [
+                "Bước 1: Giá trị đại diện của nhóm $[a; b)$ được tính bằng công thức $c = \\frac{a + b}{2}$.",
+                "Bước 2: Thay $a = 20$ và $b = 30$: $c = \\frac{20 + 30}{2}$.",
+                "Bước 3: Giá trị đại diện bằng $25$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương IV)",
+              promptHTML: "Một hình chóp tứ giác $S.ABCD$ có tổng cộng bao nhiêu mặt (tính cả các mặt bên và mặt đáy)?",
+              answer: 5,
+              hints: [
+                "Bước 1: Hình chóp tứ giác có đáy $ABCD$ là một tứ giác ($4$ cạnh).",
+                "Bước 2: Có $4$ mặt bên ($SAB, SBC, SCD, SDA$) và $1$ mặt đáy ($ABCD$).",
+                "Bước 3: Tổng số mặt là $4 + 1 = 5$."
+              ]
+            },
+            {
+              level: "Toán 11 · Nhận biết (Chương V)",
+              promptHTML: "Tính giới hạn của dãy số sau: $L = \\lim_{n \\to +\\infty} \\frac{6n - 1}{2n + 3}$.",
+              answer: 3,
+              hints: [
+                "Bước 1: Chia cả tử và mẫu cho bậc cao nhất của $n$ là $n^1$.",
+                "Bước 2: Biểu thức trở thành $\\lim_{n \\to +\\infty} \\frac{6 - \\frac{1}{n}}{2 + \\frac{3}{n}}$.",
+                "Bước 3: Vì $\\lim \\frac{1}{n} = 0$ nên $L = \\frac{6}{2} = 3$."
+              ]
+            }
+          ],
+          thongHieu: [
+            {
+              level: "Toán 11 · Thông hiểu (Chương I)",
+              promptHTML: "Tìm số nghiệm của phương trình $\\sin x = \\frac{1}{2}$ trên đoạn $[0; 2\\pi]$.",
+              answer: 2,
+              hints: [
+                "Bước 1: Đoạn $[0; 2\\pi]$ biểu diễn đúng $1$ vòng trên đường tròn lượng giác.",
+                "Bước 2: Đường thẳng $y = \\frac{1}{2}$ cắt đường tròn tại $2$ điểm ứng với $\\frac{\\pi}{6}$ và $\\frac{5\\pi}{6}$.",
+                "Bước 3: Vậy phương trình có $2$ nghiệm trên $[0; 2\\pi]$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương I)",
+              promptHTML: "Tìm số nghiệm của phương trình $\\cos x = -\\frac{1}{2}$ trên đoạn $[0; 2\\pi]$.",
+              answer: 2,
+              hints: [
+                "Bước 1: Phương trình $\\cos x = -\\frac{1}{2}$ có họ nghiệm $x = \\pm \\frac{2\\pi}{3} + k2\\pi$.",
+                "Bước 2: Xét trên $[0; 2\\pi]$, ta chọn được $x = \\frac{2\\pi}{3}$ và $x = \\frac{4\\pi}{3}$.",
+                "Bước 3: Có đúng $2$ nghiệm thỏa mãn."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương I)",
+              promptHTML: "Tìm giá trị lớn nhất của hàm số $y = 3\\sin x - 4\\cos x + 2$ trên $\\mathbb{R}$.",
+              answer: 7,
+              hints: [
+                "Bước 1: Áp dụng bất đẳng thức Bunhiacopxki: $|a\\sin x + b\\cos x| \\le \\sqrt{a^2 + b^2}$.",
+                "Bước 2: Với $a = 3, b = -4$, ta có $-5 \\le 3\\sin x - 4\\cos x \\le 5$.",
+                "Bước 3: Cộng thêm $2$ ở hai vế suy ra $\\max y = 5 + 2 = 7$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương I)",
+              promptHTML: "Cho $\\sin \\alpha = \\frac{3}{5}$ với $0 < \\alpha < \\frac{\\pi}{2}$. Tính giá trị biểu thức $K = 10\\cos \\alpha + 5\\sin \\alpha$.",
+              answer: 11,
+              hints: [
+                "Bước 1: Vì $0 < \\alpha < \\frac{\\pi}{2}$ nên $\\cos \\alpha > 0$.",
+                "Bước 2: Áp dụng $\\cos^2 \\alpha = 1 - \\sin^2 \\alpha = 1 - \\frac{9}{25} = \\frac{16}{25} \\implies \\cos \\alpha = \\frac{4}{5}$.",
+                "Bước 3: Thay vào $K = 10\\cdot\\frac{4}{5} + 5\\cdot\\frac{3}{5} = 8 + 3 = 11$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương II)",
+              promptHTML: "Cho cấp số cộng $(u_n)$ biết $u_2 = 5$ và $u_5 = 14$. Tính công sai $d$ của cấp số cộng đó.",
+              answer: 3,
+              hints: [
+                "Bước 1: Biểu diễn theo $u_1$ và $d$: $u_2 = u_1 + d$ và $u_5 = u_1 + 4d$.",
+                "Bước 2: Lấy $u_5 - u_2 = 3d = 14 - 5 = 9$.",
+                "Bước 3: Suy ra công sai $d = \\frac{9}{3} = 3$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương II)",
+              promptHTML: "Cho cấp số cộng $(u_n)$ có $u_1 = 2$ và công sai $d = 4$. Tính tổng $5$ số hạng đầu tiên $S_5$.",
+              answer: 50,
+              hints: [
+                "Bước 1: Công thức tổng $n$ số hạng đầu cấp số cộng: $S_n = \\frac{n}{2}[2u_1 + (n - 1)d]$.",
+                "Bước 2: Thay $n = 5, u_1 = 2, d = 4$ vào công thức: $S_5 = \\frac{5}{2}[2\\cdot 2 + 4\\cdot 4]$.",
+                "Bước 3: Tính được $S_5 = \\frac{5}{2}\\cdot 20 = 50$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương II)",
+              promptHTML: "Cho cấp số nhân $(u_n)$ gồm các số hạng dương thỏa mãn $u_2 = 6$ và $u_4 = 54$. Tính công bội $q$.",
+              answer: 3,
+              hints: [
+                "Bước 1: Trong cấp số nhân, ta có $u_4 = u_2 \\cdot q^2$.",
+                "Bước 2: Suy ra $q^2 = \\frac{u_4}{u_2} = \\frac{54}{6} = 9$.",
+                "Bước 3: Vì các số hạng đều dương nên $q > 0$, chọn $q = 3$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương III)",
+              promptHTML: "Chiều cao (cm) của $10$ học sinh được ghép nhóm: $[150; 160)$ có $2$ em, $[160; 170)$ có $6$ em, $[170; 180)$ có $2$ em. Tính số trung bình $\\overline{x}$ của mẫu số liệu ghép nhóm.",
+              answer: 165,
+              hints: [
+                "Bước 1: Giá trị đại diện của $3$ nhóm lần lượt là $c_1 = 155$, $c_2 = 165$, $c_3 = 175$.",
+                "Bước 2: Công thức số trung bình $\\overline{x} = \\frac{n_1 c_1 + n_2 c_2 + n_3 c_3}{n}$.",
+                "Bước 3: $\\overline{x} = \\frac{2\\cdot 155 + 6\\cdot 165 + 2\\cdot 175}{10} = \\frac{1650}{10} = 165$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương IV)",
+              promptHTML: "Cho hình chóp $S.ABCD$ có đáy $ABCD$ là hình bình hành tâm $O$, $M$ là trung điểm $SC$. Biết tỉ số độ dài $\\frac{SA}{MO} = k$. Tìm giá trị của $k$.",
+              answer: 2,
+              hints: [
+                "Bước 1: Vì $O$ là tâm hình bình hành $ABCD$ nên $O$ là trung điểm của $AC$.",
+                "Bước 2: Trong $\\triangle SAC$, $M$ và $O$ lần lượt là trung điểm của $SC$ và $AC$ nên $MO$ là đường trung bình.",
+                "Bước 3: Suy ra $MO = \\frac{1}{2}SA \\implies \\frac{SA}{MO} = 2$."
+              ]
+            },
+            {
+              level: "Toán 11 · Thông hiểu (Chương V)",
+              promptHTML: "Tính giới hạn hàm số sau: $L = \\lim_{x \\to 3} \\frac{x^2 - 9}{x - 3}$.",
+              answer: 6,
+              hints: [
+                "Bước 1: Khi $x \\to 3$, phân thức có dạng vô định $\\frac{0}{0}$. Hãy phân tích tử thức thành nhân tử.",
+                "Bước 2: $x^2 - 9 = (x - 3)(x + 3)$, rút gọn $(x - 3)$ ta được $\\lim_{x \\to 3} (x + 3)$.",
+                "Bước 3: Thay $x = 3$ vào biểu thức còn lại được $L = 3 + 3 = 6$."
+              ]
+            }
+          ],
+          vanDung: [
+            {
+              level: "Toán 11 · Vận dụng (Chương I)",
+              promptHTML: "Tính diện tích $\\triangle ABC$ biết $b = 6\\text{ cm}$, $c = 10\\text{ cm}$ và $\\widehat{A} = 30^\\circ$ (đơn vị $\\text{cm}^2$).",
+              answer: 15,
+              hints: [
+                "Bước 1: Công thức diện tích tam giác: $S = \\frac{1}{2}bc\\sin A$.",
+                "Bước 2: Thay $b = 6, c = 10$ và $\\sin 30^\\circ = \\frac{1}{2}$.",
+                "Bước 3: $S = \\frac{1}{2}\\cdot 6\\cdot 10\\cdot\\frac{1}{2} = 15\\text{ cm}^2$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương I)",
+              promptHTML: "Tìm số nghiệm thuộc đoạn $[0; 2\\pi]$ của phương trình $\\sin 2x = 0$.",
+              answer: 5,
+              hints: [
+                "Bước 1: Phương trình $\\sin 2x = 0 \\iff 2x = k\\pi \\iff x = \\frac{k\\pi}{2}$ ($k \\in \\mathbb{Z}$).",
+                "Bước 2: Cho $0 \\le \\frac{k\\pi}{2} \\le 2\\pi \\iff 0 \\le k \\le 4$.",
+                "Bước 3: Các giá trị nguyên $k \\in \\{0; 1; 2; 3; 4\\}$ cho ra đúng $5$ nghiệm phân biệt."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương I)",
+              promptHTML: "Một bánh xe quay đều được $3$ vòng trong $2$ giây. Hỏi trong $1$ giây, một điểm trên vành bánh xe quét được góc lượng giác có số đo bao nhiêu độ (theo chiều dương)?",
+              answer: 540,
+              hints: [
+                "Bước 1: Trong $1$ giây, bánh xe quay được $\\frac{3}{2} = 1{,}5$ vòng.",
+                "Bước 2: Mỗi vòng quay tương ứng với góc $360^\\circ$.",
+                "Bước 3: Số đo góc quét được là $1{,}5 \\times 360^\\circ = 540^\\circ$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương II)",
+              promptHTML: "Một rạp hát thiết kế hàng ghế đầu có $15$ ghế, mỗi hàng sau có nhiều hơn hàng ngay trước nó $3$ ghế. Tính tổng số ghế của $10$ hàng đầu tiên.",
+              answer: 285,
+              hints: [
+                "Bước 1: Số ghế mỗi hàng lập thành cấp số cộng với $u_1 = 15$ và công sai $d = 3$.",
+                "Bước 2: Áp dụng công thức tổng $S_{10} = \\frac{10}{2}[2u_1 + 9d] = 5[2\\cdot 15 + 9\\cdot 3]$.",
+                "Bước 3: Tính được $S_{10} = 5\\cdot(30 + 27) = 285$ ghế."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương II)",
+              promptHTML: "Tính tổng của cấp số nhân lùi vô hạn sau: $S = 8 + 4 + 2 + 1 + \\frac{1}{2} + \\dots$.",
+              answer: 16,
+              hints: [
+                "Bước 1: Xác định số hạng đầu $u_1 = 8$ và công bội $q = \\frac{4}{8} = \\frac{1}{2}$ (thỏa $|q| < 1$).",
+                "Bước 2: Công thức tổng cấp số nhân lùi vô hạn là $S = \\frac{u_1}{1 - q}$.",
+                "Bước 3: Thay số được $S = \\frac{8}{1 - \\frac{1}{2}} = 16$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương III)",
+              promptHTML: "Điểm kiểm tra Toán của $20$ học sinh được ghép nhóm: $[4; 6)$ có $4$ em, $[6; 8)$ có $12$ em, $[8; 10)$ có $4$ em. Tìm mốt $M_o$ của mẫu số liệu ghép nhóm trên.",
+              answer: 7,
+              hints: [
+                "Bước 1: Nhóm chứa mốt (tần số lớn nhất $12$) là $[6; 8)$, với $u_m = 6, h = 2, n_m = 12, n_{m-1} = 4, n_{m+1} = 4$.",
+                "Bước 2: Áp dụng công thức $M_o = u_m + \\frac{n_m - n_{m-1}}{(n_m - n_{m-1}) + (n_m - n_{m+1})} \\cdot h$.",
+                "Bước 3: $M_o = 6 + \\frac{12 - 4}{(12 - 4) + (12 - 4)}\\cdot 2 = 6 + \\frac{8}{16}\\cdot 2 = 7$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương IV)",
+              promptHTML: "Cho hình hộp $ABCD.A'B'C'D'$ có $AB = 12\\text{ cm}$. Gọi $M, N$ lần lượt là trung điểm $AD$ và $BC$. Tính độ dài hình chiếu song song $M'N'$ của đoạn $MN$ lên $(A'B'C'D')$ theo phương $AA'$ (đơn vị $\\text{cm}$).",
+              answer: 12,
+              hints: [
+                "Bước 1: Trong hình bình hành $ABCD$, $MN$ nối hai trung điểm của hai cạnh đối $AD$ và $BC$ nên $MN \\parallel AB$ và $MN = AB = 12\\text{ cm}$.",
+                "Bước 2: Mặt phẳng $(ABCD)$ song song với $(A'B'C'D')$ nên phép chiếu song song theo phương $AA'$ bảo toàn độ dài đoạn thẳng nằm trong $(ABCD)$.",
+                "Bước 3: Do đó $M'N' = MN = 12\\text{ cm}$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương V)",
+              promptHTML: "Tính giới hạn của dãy số sau: $L = \\lim_{n \\to +\\infty} \\left(\\sqrt{n^2 + 8n} - n\\right)$.",
+              answer: 4,
+              hints: [
+                "Bước 1: Nhân và chia với biểu thức liên hợp $\\sqrt{n^2 + 8n} + n$ để khử dạng vô định $\\infty - \\infty$.",
+                "Bước 2: Ta được $L = \\lim_{n \\to +\\infty} \\frac{8n}{\\sqrt{n^2 + 8n} + n} = \\lim_{n \\to +\\infty} \\frac{8}{\\sqrt{1 + \\frac{8}{n}} + 1}$.",
+                "Bước 3: Khi $n \\to +\\infty$, thu được $L = \\frac{8}{1 + 1} = 4$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương V)",
+              promptHTML: "Cho hàm số $f(x) = \\begin{cases} \\dfrac{x^2 - 4}{x - 2} & \\text{khi } x \\neq 2 \\\\ 3m - 5 & \\text{khi } x = 2 \\end{cases}$. Tìm giá trị tham số $m$ để hàm số liên tục tại $x = 2$.",
+              answer: 3,
+              hints: [
+                "Bước 1: Tính giới hạn $\\lim_{x \\to 2} f(x) = \\lim_{x \\to 2} \\frac{(x - 2)(x + 2)}{x - 2} = \\lim_{x \\to 2} (x + 2) = 4$.",
+                "Bước 2: Để hàm số liên tục tại $x = 2$, điều kiện là $\\lim_{x \\to 2} f(x) = f(2)$.",
+                "Bước 3: Giải phương trình $3m - 5 = 4 \\implies 3m = 9 \\implies m = 3$."
+              ]
+            },
+            {
+              level: "Toán 11 · Vận dụng (Chương V)",
+              promptHTML: "Cho $a = \\lim_{n \\to +\\infty} \\frac{2\\cdot 3^n + 5}{3^n - 1}$ và $b = \\lim_{x \\to 1} \\frac{x^2 + 5x - 6}{x - 1}$. Tính giá trị của $a + b$.",
+              answer: 9,
+              hints: [
+                "Bước 1: Chia tử và mẫu của giới hạn đầu cho $3^n$ được $a = \\lim \\frac{2 + 5/3^n}{1 - 1/3^n} = 2$.",
+                "Bước 2: Phân tích $x^2 + 5x - 6 = (x - 1)(x + 6)$, rút gọn suy ra $b = \\lim_{x \\to 1}(x + 6) = 7$.",
+                "Bước 3: Tổng $a + b = 2 + 7 = 9$."
               ]
             }
           ]
@@ -244,19 +632,17 @@
       },
 
       // -----------------------------------------------------------------------
-      // CẤU HÌNH TRẠM 2: VỊNH ĐO ĐẠC & TÍNH DIỆN TÍCH (HERON)
+      // CẤU HÌNH TRẠM 2: VỊNH ĐO ĐẠC & TÍNH DIỆN TÍCH (HERON - 10 BÀI THỰC TẾ)
       // -----------------------------------------------------------------------
       station2: {
         id: 2,
         name: "Vịnh Đo Đạc & Tính Diện Tích",
         shortName: "Trạm 2",
-        subtitle: "Toán 10 · Đo thực nghiệm bằng thước thẳng & Công thức Heron",
+        subtitle: "Toán 10 & 11 · Đo thực nghiệm bằng thước thẳng & Công thức Heron",
         durationSeconds: 600, // 10:00
         pxPerCm: 36,          // Tỉ lệ vẽ: 36 pixel trên canvas = 1 cm
         rulerLengthCm: 16,    // Chiều dài thước ảo: 16 cm
         tolerancePercent: 2,  // Sai số cho phép +/- 2%
-        // Tọa độ 4 đỉnh mảnh đất tứ giác ABCD (đơn vị cm trên bản vẽ 22.2 x 14.4 cm)
-        // Giáo viên có thể thay đổi tọa độ (x, y) để tạo mảnh đất mới.
         vertices: [
           { label: "A", x: 4.0, y: 10.5 },
           { label: "B", x: 5.5, y: 3.0 },
@@ -267,34 +653,147 @@
           {
             id: "s1",
             title: "Bước 1: Đo độ dài 4 cạnh viền ngoài (AB, BC, CD, DA)",
-            detail: "Kéo hai đầu thước thẳng ảo đặt sát vào từng cạnh của mảnh đất để đọc chính xác số đo đến 0.1 cm."
+            detail: "Kéo hai đầu thước thẳng ảo đặt sát vào từng cạnh của mảnh đất để đọc chính xác số đo đến $0{,}1\\text{ cm}$."
           },
           {
             id: "s2",
             title: "Bước 2: Kẻ và đo độ dài đường chéo chia đa giác",
-            detail: "Bấm nút kẻ đường chéo (AC hoặc BD) để chia tứ giác thành 2 tam giác, rồi dùng thước đo độ dài đường chéo đó."
+            detail: "Bấm nút kẻ đường chéo ($AC$ hoặc $BD$) để chia tứ giác thành $2$ tam giác, rồi dùng thước đo độ dài đường chéo đó."
           },
           {
             id: "s3",
             title: "Bước 3: Áp dụng công thức Heron tính diện tích từng tam giác",
-            detail: "Với mỗi tam giác có 3 cạnh $a, b, c$: tính nửa chu vi $p = \\frac{a+b+c}{2}$, sau đó tính $S = \\sqrt{p(p-a)(p-b)(p-c)}$."
+            detail: "Với mỗi tam giác có $3$ cạnh $a, b, c$: tính nửa chu vi $p = \\frac{a+b+c}{2}$, sau đó tính $S = \\sqrt{p(p-a)(p-b)(p-c)}$."
           },
           {
             id: "s4",
             title: "Bước 4: Cộng tổng diện tích các tam giác và nhập kết quả",
-            detail: "Tính $S_{\\text{tổng}} = S_1 + S_2$ (làm tròn đến 1 hoặc 2 chữ số thập phân, chấp nhận sai số $\\pm 2\\%$)."
+            detail: "Tính $S_{\\text{tổng}} = S_1 + S_2$ (làm tròn đến $1$ hoặc $2$ chữ số thập phân, chấp nhận sai số $\\pm 2\\%$)."
           }
         ],
         hints: [
           "Gợi ý 1 (Cách đặt thước): Kéo chốt tròn đầu `0 cm` đặt đúng vào một đỉnh (ví dụ đỉnh $A$), sau đó kéo chốt tròn ở đầu kia để xoay mép thước trùng với cạnh hoặc đường chéo cần đo.",
-          "Gợi ý 2 (Chia tam giác): Nếu kẻ đường chéo $AC$, tứ giác $ABCD$ được chia thành $\\triangle ABC$ và $\\triangle ACD$. Bạn cần đo 5 đoạn: $AB, BC, CD, DA$ và $AC$.",
-          "Gợi ý 3 (Công thức Heron): Nửa chu vi $p = \\frac{a+b+c}{2}$, diện tích $S = \\sqrt{p(p-a)(p-b)(p-c)}$. Ví dụ một cạnh khoảng $7.6\\text{ cm}$ hoặc $10.5\\text{ cm}$ — hãy đọc kỹ vạch chia mm trên thước.",
-          "Gợi ý 4 (Kiểm tra chéo): Tổng diện tích mảnh đất nằm trong khoảng từ $85\\text{ cm}^2$ đến $105\\text{ cm}^2$. Nếu kết quả của bạn lệch nhiều, hãy kiểm tra lại phép đo đường chéo!"
+          "Gợi ý 2 (Chia tam giác): Nếu kẻ đường chéo $AC$, tứ giác $ABCD$ được chia thành $\\triangle ABC$ và $\\triangle ACD$. Bạn cần đo $5$ đoạn: $AB, BC, CD, DA$ và $AC$.",
+          "Gợi ý 3 (Công thức Heron): Nửa chu vi $p = \\frac{a+b+c}{2}$, diện tích $S = \\sqrt{p(p-a)(p-b)(p-c)}$. Ví dụ một cạnh khoảng $7{,}6\\text{ cm}$ hoặc $10{,}5\\text{ cm}$ — hãy đọc kỹ vạch chia mm trên thước.",
+          "Gợi ý 4 (Kiểm tra chéo): Tổng diện tích mảnh đất nằm trong khoảng từ $85\\text{ cm}^2$ đến $105\\text{ cm}^2$. Nếu kết quả lệch nhiều, hãy kiểm tra lại phép đo đường chéo!"
+        ],
+        // Kho 10 bài toán đo đạc & Heron cho Trạm 2
+        problems: [
+          {
+            id: 1,
+            title: "Mảnh đất số 01 · Vịnh San Hô",
+            vertices: [{ label: "A", x: 4.0, y: 10.5 }, { label: "B", x: 5.5, y: 3.0 }, { label: "C", x: 16.0, y: 3.5 }, { label: "D", x: 18.0, y: 11.5 }],
+            hints: [
+              "Gợi ý 1 (Cách đặt thước): Kéo chốt tròn đầu `0 cm` đặt đúng vào một đỉnh (ví dụ đỉnh $A$), rồi xoay đầu kia trùng với cạnh hoặc đường chéo cần đo.",
+              "Gợi ý 2 (Chia tam giác): Kẻ đường chéo $AC$ chia $ABCD$ thành $\\triangle ABC$ và $\\triangle ACD$. Đo $5$ đoạn: $AB \\approx 7{,}65\\text{ cm}, BC \\approx 10{,}51\\text{ cm}, CD \\approx 8{,}25\\text{ cm}, DA \\approx 14{,}04\\text{ cm}, AC \\approx 13{,}89\\text{ cm}$.",
+              "Gợi ý 3 (Heron): Tính $S_{\\triangle ABC} \\approx 39{,}75\\text{ cm}^2$ và $S_{\\triangle ACD} \\approx 55{,}00\\text{ cm}^2$ bằng $S = \\sqrt{p(p-a)(p-b)(p-c)}$.",
+              "Gợi ý 4 (Tổng diện tích): Cộng lại được $S_{\\text{tổng}} \\approx 94{,}75\\text{ cm}^2$ (chấp nhận sai số $\\pm 2\\%$)."
+            ]
+          },
+          {
+            id: 2,
+            title: "Mảnh đất số 02 · Bãi Cát Vàng",
+            vertices: [{ label: "A", x: 3.5, y: 10.0 }, { label: "B", x: 4.5, y: 2.5 }, { label: "C", x: 15.0, y: 2.5 }, { label: "D", x: 17.5, y: 9.5 }],
+            hints: [
+              "Gợi ý 1: Đặt mốc `0 cm` tại đỉnh $A$ và xoay thước đo các cạnh $AB, BC, CD, DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC$, đo $AB \\approx 7{,}57\\text{ cm}, BC = 10{,}50\\text{ cm}, CD \\approx 7{,}43\\text{ cm}, DA \\approx 14{,}01\\text{ cm}, AC \\approx 13{,}73\\text{ cm}$.",
+              "Gợi ý 3: Áp dụng công thức Heron $S = \\sqrt{p(p-a)(p-b)(p-c)}$ cho hai tam giác $\\triangle ABC$ và $\\triangle ACD$.",
+              "Gợi ý 4: Cộng hai diện tích lại được $S_{\\text{tổng}} \\approx 89{,}00\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 3,
+            title: "Mảnh đất số 03 · Mũi Hải Đăng",
+            vertices: [{ label: "A", x: 4.0, y: 11.0 }, { label: "B", x: 6.0, y: 3.5 }, { label: "C", x: 16.5, y: 2.5 }, { label: "D", x: 17.0, y: 10.5 }],
+            hints: [
+              "Gợi ý 1: Dùng thước thẳng ảo đo lần lượt $4$ cạnh $AB, BC, CD, DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 15{,}12\\text{ cm}$ để tách tứ giác thành $\\triangle ABC$ và $\\triangle ACD$.",
+              "Gợi ý 3: Với mỗi tam giác tính nửa chu vi $p = \\frac{a+b+c}{2}$ rồi tính $S = \\sqrt{p(p-a)(p-b)(p-c)}$.",
+              "Gợi ý 4: Tổng diện tích $S_{\\text{tổng}} = S_{\\triangle ABC} + S_{\\triangle ACD} \\approx 90{,}50\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 4,
+            title: "Mảnh đất số 04 · Đảo Ngọc Trai",
+            vertices: [{ label: "A", x: 3.0, y: 9.5 }, { label: "B", x: 5.0, y: 2.0 }, { label: "C", x: 14.5, y: 4.0 }, { label: "D", x: 16.5, y: 11.0 }],
+            hints: [
+              "Gợi ý 1: Đặt chốt `0 cm` chính xác tại các đỉnh để tránh sai số vượt quá $\\pm 2\\%$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 12{,}75\\text{ cm}$ hoặc $BD \\approx 14{,}60\\text{ cm}$.",
+              "Gợi ý 3: Tính nửa chu vi $p$ và áp dụng công thức Heron cho từng tam giác con.",
+              "Gợi ý 4: Tổng diện tích thu được xấp xỉ $83{,}38\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 5,
+            title: "Mảnh đất số 05 · Thềm Lục Địa",
+            vertices: [{ label: "A", x: 4.5, y: 11.5 }, { label: "B", x: 5.0, y: 4.0 }, { label: "C", x: 15.5, y: 3.0 }, { label: "D", x: 18.5, y: 10.0 }],
+            hints: [
+              "Gợi ý 1: Đo chính xác $4$ cạnh $AB, BC, CD, DA$ bằng vạch chia milimet trên thước.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 13{,}90\\text{ cm}$ chia thành $\\triangle ABC$ và $\\triangle ACD$.",
+              "Gợi ý 3: Tính diện tích từng tam giác qua $S = \\sqrt{p(p-a)(p-b)(p-c)}$.",
+              "Gợi ý 4: Tổng diện tích của mảnh đất xấp xỉ $90{,}38\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 6,
+            title: "Mảnh đất số 06 · Ghềnh Đá Đĩa",
+            vertices: [{ label: "A", x: 3.5, y: 11.0 }, { label: "B", x: 6.5, y: 3.0 }, { label: "C", x: 15.0, y: 3.5 }, { label: "D", x: 17.5, y: 11.5 }],
+            hints: [
+              "Gợi ý 1: Xoay thước dọc theo từng cạnh viền ngoài để ghi lại $AB, BC, CD, DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 13{,}73\\text{ cm}$ (hoặc $BD \\approx 13{,}90\\text{ cm}$).",
+              "Gợi ý 3: Áp dụng công thức Heron cho cả hai tam giác vừa chia.",
+              "Gợi ý 4: Cộng hai diện tích được $S_{\\text{tổng}} \\approx 90{,}13\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 7,
+            title: "Mảnh đất số 07 · Bến Thuyền Cũ",
+            vertices: [{ label: "A", x: 4.0, y: 10.0 }, { label: "B", x: 4.0, y: 2.5 }, { label: "C", x: 14.0, y: 3.0 }, { label: "D", x: 16.5, y: 10.5 }],
+            hints: [
+              "Gợi ý 1: Để ý cạnh $AB$ có độ dài chẵn $7{,}5\\text{ cm}$; đo tiếp $BC, CD, DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 12{,}21\\text{ cm}$ để chia đôi tứ giác.",
+              "Gợi ý 3: Dùng công thức Heron $S = \\sqrt{p(p-a)(p-b)(p-c)}$ tính diện tích $2$ tam giác.",
+              "Gợi ý 4: Tổng diện tích mảnh đất là $S_{\\text{tổng}} \\approx 83{,}75\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 8,
+            title: "Mảnh đất số 08 · Cồn Cỏ Xanh",
+            vertices: [{ label: "A", x: 3.0, y: 10.5 }, { label: "B", x: 5.5, y: 2.5 }, { label: "C", x: 15.5, y: 2.0 }, { label: "D", x: 17.0, y: 11.0 }],
+            hints: [
+              "Gợi ý 1: Đo $4$ cạnh $AB, BC, CD, DA$ bằng thước thẳng ảo trên bản đồ.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 15{,}12\\text{ cm}$ và đo độ dài cẩn thận.",
+              "Gợi ý 3: Tính nửa chu vi $p$ và diện tích Heron cho từng tam giác.",
+              "Gợi ý 4: Tổng diện tích của mảnh đất lớn này bằng $102{,}00\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 9,
+            title: "Mảnh đất số 09 · Eo Biển Đông",
+            vertices: [{ label: "A", x: 4.5, y: 10.5 }, { label: "B", x: 6.0, y: 2.5 }, { label: "C", x: 16.0, y: 4.0 }, { label: "D", x: 17.5, y: 11.5 }],
+            hints: [
+              "Gợi ý 1: Đặt mốc `0 cm` vào đỉnh $A$, xoay thước đo $AB$ và $DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 13{,}21\\text{ cm}$ để tách thành $\\triangle ABC$ và $\\triangle ACD$.",
+              "Gợi ý 3: Áp dụng công thức Heron $S = \\sqrt{p(p-a)(p-b)(p-c)}$ cho từng tam giác.",
+              "Gợi ý 4: Tổng diện tích thu được $S_{\\text{tổng}} \\approx 89{,}13\\text{ cm}^2$."
+            ]
+          },
+          {
+            id: 10,
+            title: "Mảnh đất số 10 · Vùng Đất Kho Báu",
+            vertices: [{ label: "A", x: 3.5, y: 9.0 }, { label: "B", x: 5.5, y: 2.0 }, { label: "C", x: 15.0, y: 3.0 }, { label: "D", x: 16.0, y: 11.0 }],
+            hints: [
+              "Gợi ý 1: Dùng thước thẳng ảo đo chính xác $AB, BC, CD, DA$.",
+              "Gợi ý 2: Kẻ đường chéo $AC \\approx 12{,}97\\text{ cm}$ chia tứ giác thành $2$ tam giác.",
+              "Gợi ý 3: Tính nửa chu vi $p = \\frac{a+b+c}{2}$ và diện tích Heron của mỗi tam giác.",
+              "Gợi ý 4: Cộng hai diện tích để có kết quả $S_{\\text{tổng}} \\approx 83{,}25\\text{ cm}^2$."
+            ]
+          }
         ]
       },
 
       // -----------------------------------------------------------------------
-      // CẤU HÌNH TRẠM 3: XƯỞNG CHẾ TẠO TỐI ƯU (TOÁN 12)
+      // CẤU HÌNH TRẠM 3: XƯỞNG CHẾ TẠO TỐI ƯU (10 BÀI TOÁN TỐI ƯU HÓA)
       // -----------------------------------------------------------------------
       station3: {
         id: 3,
@@ -308,48 +807,137 @@
         maxVolume: 486,
         promptHTML: "Cho một tấm bìa hình chữ nhật kích thước $24\\text{ cm} \\times 15\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông bằng nhau có cạnh $x\\text{ (cm)}$ rồi gập lại thành một chiếc hộp không nắp có <strong>thể tích lớn nhất</strong>. Hãy tìm kích thước vết cắt $x$ tối ưu và thể tích lớn nhất $V_{\\max}$.",
         hints: [
-          "Bước 1 (Tìm điều kiện): Để cắt được 4 góc và gập thành hộp, các kích thước phải dương: $x > 0$, $24 - 2x > 0$ và $15 - 2x > 0 \\implies 0 < x < 7.5$.",
+          "Bước 1 (Tìm điều kiện): Để cắt được 4 góc và gập thành hộp, các kích thước phải dương: $x > 0$, $24 - 2x > 0$ và $15 - 2x > 0 \\implies 0 < x < 7{,}5$.",
           "Bước 2 (Lập hàm thể tích): Chiều dài đáy là $24 - 2x$, chiều rộng đáy là $15 - 2x$, chiều cao là $x$. Do đó $V(x) = x(24 - 2x)(15 - 2x) = 4x^3 - 78x^2 + 360x$.",
-          "Bước 3 (Tính đạo hàm & tìm cực đại): $V'(x) = 12x^2 - 156x + 360 = 12(x^2 - 13x + 30)$. Giải $V'(x) = 0$ trên $(0; 7.5)$ để tìm $x$, rồi thế vào $V(x)$ để tính $V_{\\max}$."
+          "Bước 3 (Tính đạo hàm & tìm cực đại): $V'(x) = 12x^2 - 156x + 360 = 12(x^2 - 13x + 30)$. Giải $V'(x) = 0$ trên $(0; 7{,}5)$ được $x = 3\\text{ cm}$, thế vào được $V_{\\max} = 486\\text{ cm}^3$."
+        ],
+        // Kho 10 bài toán tối ưu hóa tấm bìa hình hộp không nắp cho Trạm 3
+        problems: [
+          {
+            id: 1, lengthCm: 24, widthCm: 15, optimalX: 3, maxVolume: 486,
+            promptHTML: "Cho một tấm bìa hình chữ nhật kích thước $24\\text{ cm} \\times 15\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông bằng nhau có cạnh $x\\text{ (cm)}$ rồi gập lại thành một chiếc hộp không nắp có <strong>thể tích lớn nhất</strong>. Hãy tìm kích thước vết cắt $x$ tối ưu và thể tích lớn nhất $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 7{,}5$ để $24 - 2x > 0$ và $15 - 2x > 0$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(24 - 2x)(15 - 2x) = 4x^3 - 78x^2 + 360x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 156x + 360 = 0 \\iff x = 3$ (nhận) hoặc $x = 10$ (loại). Vậy $x = 3\\text{ cm}, V_{\\max} = 486\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 2, lengthCm: 24, widthCm: 9, optimalX: 2, maxVolume: 200,
+            promptHTML: "Cho một tấm nhôm hình chữ nhật kích thước $24\\text{ cm} \\times 9\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông cạnh $x\\text{ (cm)}$ rồi gập lại thành khay không nắp có <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 4{,}5$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(24 - 2x)(9 - 2x) = 4x^3 - 66x^2 + 216x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 132x + 216 = 0 \\iff x = 2$ (nhận) hoặc $x = 9$ (loại). Suy ra $x = 2\\text{ cm}, V_{\\max} = 200\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 3, lengthCm: 16, widthCm: 10, optimalX: 2, maxVolume: 144,
+            promptHTML: "Từ một tấm bìa cứng kích thước $16\\text{ cm} \\times 10\\text{ cm}$, người ta cắt 4 hình vuông cạnh $x\\text{ (cm)}$ ở 4 góc rồi gập thành hộp không nắp. Tìm $x$ và thể tích cực đại $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 5$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(16 - 2x)(10 - 2x) = 4x^3 - 52x^2 + 160x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 104x + 160 = 0 \\iff x = 2$ (nhận) hoặc $x = \\frac{20}{3}$ (loại). Vậy $x = 2\\text{ cm}, V_{\\max} = 144\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 4, lengthCm: 30, widthCm: 14, optimalX: 3, maxVolume: 576,
+            promptHTML: "Một tấm tôn hình chữ nhật có kích thước $30\\text{ cm} \\times 14\\text{ cm}$. Cắt 4 góc 4 hình vuông cạnh $x\\text{ (cm)}$ và gập thành thùng chứa không nắp có <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 7$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(30 - 2x)(14 - 2x) = 4x^3 - 88x^2 + 420x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 176x + 420 = 0 \\iff x = 3$ (nhận) hoặc $x = \\frac{35}{3}$ (loại). Vậy $x = 3\\text{ cm}, V_{\\max} = 576\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 5, lengthCm: 21, widthCm: 16, optimalX: 3, maxVolume: 450,
+            promptHTML: "Cho một tấm bìa kích thước $21\\text{ cm} \\times 16\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông bằng nhau cạnh $x\\text{ (cm)}$ để gập thành hộp quà không nắp đạt <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 8$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(21 - 2x)(16 - 2x) = 4x^3 - 74x^2 + 336x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 148x + 336 = 0 \\iff x = 3$ (nhận) hoặc $x = \\frac{28}{3}$ (loại). Vậy $x = 3\\text{ cm}, V_{\\max} = 450\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 6, lengthCm: 32, widthCm: 20, optimalX: 4, maxVolume: 1152,
+            promptHTML: "Từ tấm thiếc hình chữ nhật $32\\text{ cm} \\times 20\\text{ cm}$, cắt 4 góc 4 hình vuông cạnh $x\\text{ (cm)}$ và gấp lại thành hộp chữ nhật không nắp có <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 10$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(32 - 2x)(20 - 2x) = 4x^3 - 104x^2 + 640x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 208x + 640 = 0 \\iff x = 4$ (nhận) hoặc $x = \\frac{40}{3}$ (loại). Vậy $x = 4\\text{ cm}, V_{\\max} = 1152\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 7, lengthCm: 45, widthCm: 24, optimalX: 5, maxVolume: 2450,
+            promptHTML: "Xưởng chế tạo có một tấm ván ép $45\\text{ cm} \\times 24\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông cạnh $x\\text{ (cm)}$ để đóng hộp đựng linh kiện không nắp có <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 12$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(45 - 2x)(24 - 2x) = 4x^3 - 138x^2 + 1080x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 276x + 1080 = 0 \\iff x = 5$ (nhận) hoặc $x = 18$ (loại). Vậy $x = 5\\text{ cm}, V_{\\max} = 2450\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 8, lengthCm: 40, widthCm: 25, optimalX: 5, maxVolume: 2250,
+            promptHTML: "Cho một tấm bìa các-tông kích thước $40\\text{ cm} \\times 25\\text{ cm}$. Cắt 4 hình vuông cạnh $x\\text{ (cm)}$ ở 4 góc rồi gập lại thành hộp không nắp có <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 12{,}5$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(40 - 2x)(25 - 2x) = 4x^3 - 130x^2 + 1000x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 260x + 1000 = 0 \\iff x = 5$ (nhận) hoặc $x = \\frac{50}{3}$ (loại). Vậy $x = 5\\text{ cm}, V_{\\max} = 2250\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 9, lengthCm: 48, widthCm: 30, optimalX: 6, maxVolume: 3888,
+            promptHTML: "Một tấm nhựa kỹ thuật kích thước $48\\text{ cm} \\times 30\\text{ cm}$ được cắt bỏ 4 góc là 4 hình vuông cạnh $x\\text{ (cm)}$ để gập thành hộp không nắp <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 15$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(48 - 2x)(30 - 2x) = 4x^3 - 156x^2 + 1440x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 312x + 1440 = 0 \\iff x = 6$ (nhận) hoặc $x = 20$ (loại). Vậy $x = 6\\text{ cm}, V_{\\max} = 3888\\text{ cm}^3$."
+            ]
+          },
+          {
+            id: 10, lengthCm: 42, widthCm: 32, optimalX: 6, maxVolume: 3600,
+            promptHTML: "Cho một tấm bìa lớn kích thước $42\\text{ cm} \\times 32\\text{ cm}$. Cắt bỏ ở 4 góc 4 hình vuông cạnh $x\\text{ (cm)}$ rồi gấp lại thành hộp không nắp đạt <strong>thể tích lớn nhất</strong>. Tìm $x$ và $V_{\\max}$.",
+            hints: [
+              "Bước 1 (Điều kiện): $0 < x < 16$.",
+              "Bước 2 (Hàm thể tích): $V(x) = x(42 - 2x)(32 - 2x) = 4x^3 - 148x^2 + 1344x$.",
+              "Bước 3 (Đạo hàm): $V'(x) = 12x^2 - 296x + 1344 = 0 \\iff x = 6$ (nhận) hoặc $x = \\frac{56}{3}$ (loại). Vậy $x = 6\\text{ cm}, V_{\\max} = 3600\\text{ cm}^3$."
+            ]
+          }
         ]
       },
 
       // -----------------------------------------------------------------------
-      // CẤU HÌNH TRẠM 4 (TIẾNG ANH): CAESAR CIPHER & TREASURE CHEST
+      // CẤU HÌNH TRẠM 4 (TIẾNG ANH): CAESAR CIPHER & GIẢI TAM GIÁC LỚP 10 (10 BÀI)
       // -----------------------------------------------------------------------
       station4: {
         id: 4,
         name: "Caesar Cipher & Treasure Chest",
         shortName: "Trạm 4 (EN)",
-        subtitle: "Grade 12 Math & Cryptography · Find Key k, Decrypt Caesar & Translate",
+        subtitle: "Grade 10 Solving Triangles & Cryptography · Find Key k, Decrypt Caesar & Translate",
         durationSeconds: 600, // 10:00
         step1: {
           title: "Step 1: Find the Decryption Key k",
-          promptHTML: "Find the local minimum value of the function $y = x^3 - 3x + 5$. This minimum value is your shift key $k$.",
+          promptHTML: "In triangle $ABC$, side $a = 3\\sqrt{3}\\text{ cm}$ and angle $\\widehat{A} = 60^\\circ$. Use the Law of Sines to find the circumradius $k = R$ (in cm) of $\\triangle ABC$.",
           answerK: 3,
           hints: [
-            "Step 1: Compute the first derivative $y' = 3x^2 - 3$ and solve $y' = 0$ to find the critical points.",
-            "Step 2: Use a sign chart (or the second derivative $y'' = 6x$) to confirm the local minimum occurs at $x = 1$.",
-            "Step 3: Substitute $x = 1$ into $y = x^3 - 3x + 5$ to calculate the local minimum value $y_{\\min} = k$."
+            "Step 1: Recall the Law of Sines in $\\triangle ABC$: $\\frac{a}{\\sin A} = 2R$, where $R$ is the circumradius.",
+            "Step 2: Substitute $a = 3\\sqrt{3}$ and $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ to compute $2R = \\frac{3\\sqrt{3}}{\\sqrt{3}/2} = 6$.",
+            "Step 3: Divide by $2$ to obtain the shift key $k = R = 3$."
           ]
         },
         step2: {
           title: "Step 2: Decrypt the Caesar Cipher",
-          // Chuỗi mã hóa Caesar của "WELCOME NTH" với khóa k = 3:
-          // W(22)+3=Z(25), E(4)+3=H(7), L(11)+3=O(14), C(2)+3=F(5), O(14)+3=R(17), M(12)+3=P(15), E(4)+3=H(7)
-          // N(13)+3=Q(16), T(19)+3=W(22), H(7)+3=K(10) -> "ZHOFRPH QWK"
           ciphertext: "ZHOFRPH QWK",
           expectedPlaintext: "WELCOME NTH",
           hints: [
             "Step 1: Apply the inverse Caesar shift formula with $k = 3$: $P = (C - 3) \\pmod{26}$ (add $26$ if negative).",
             "Step 2: Rotate the inner wheel ring so that the outer ciphertext letter $Z$ (25) aligns with inner plaintext letter $W$ (22).",
-            "Step 3: Read each character of `ZHOFRPH QWK` along the inner ring to form the 2-word English welcome message."
+            "Step 3: Read each character of `ZHOFRPH QWK` along the inner ring to form `WELCOME NTH`."
           ]
         },
         step3: {
           title: "Step 3: Translate & Unlock the Treasure Chest",
           promptText: "Translate the decrypted English phrase (`WELCOME NTH`) into accurate Vietnamese to unlock the Treasure Chest.",
-          // Danh sách các cách viết tiếng Việt hợp lệ (không phân biệt hoa/thường)
           acceptedTranslations: [
             "chào mừng thầy nguyễn thành hưng",
             "chào mừng đến với thầy nguyễn thành hưng",
@@ -363,12 +951,355 @@
             "Step 2: 'NTH' stands for our teacher's name — Thầy Nguyễn Thành Hưng.",
             "Step 3: Combine them into the full Vietnamese phrase: 'Chào mừng thầy Nguyễn Thành Hưng'."
           ]
-        }
+        },
+        // Kho 10 bài toán Giải tam giác lớp 10 (Tiếng Anh) + Mật mã Caesar
+        problems: [
+          {
+            id: 1,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, side $a = 3\\sqrt{3}\\text{ cm}$ and angle $\\widehat{A} = 60^\\circ$. Use the Law of Sines to find the circumradius $k = R$ (in cm) of $\\triangle ABC$.",
+              answerK: 3,
+              hints: [
+                "Step 1: Recall the Law of Sines in $\\triangle ABC$: $\\frac{a}{\\sin A} = 2R$, where $R$ is the circumradius.",
+                "Step 2: Substitute $a = 3\\sqrt{3}$ and $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ to compute $2R = \\frac{3\\sqrt{3}}{\\sqrt{3}/2} = 6$.",
+                "Step 3: Divide by $2$ to get $k = R = 3$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "ZHOFRPH QWK",
+              expectedPlaintext: "WELCOME NTH",
+              hints: [
+                "Step 1: Apply $P = (C - 3) \\pmod{26}$ (add $26$ if negative).",
+                "Step 2: Rotate the inner wheel ring by $k = 3$ steps so outer $Z$ (25) aligns with inner $W$ (22).",
+                "Step 3: Decrypt `ZHOFRPH QWK` letter by letter to get `WELCOME NTH`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate the decrypted English phrase (`WELCOME NTH`) into accurate Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["chào mừng thầy nguyễn thành hưng", "chào mừng đến với thầy nguyễn thành hưng", "chào mừng thầy thành hưng", "chào mừng nguyễn thành hưng", "chào mừng thầy giáo nguyễn thành hưng"],
+              displayExpectedTranslation: "Chào mừng thầy Nguyễn Thành Hưng",
+              hints: [
+                "Step 1: 'WELCOME' means 'Chào mừng'.",
+                "Step 2: 'NTH' stands for 'Thầy Nguyễn Thành Hưng'.",
+                "Step 3: Full Vietnamese translation: 'Chào mừng thầy Nguyễn Thành Hưng'."
+              ]
+            }
+          },
+          {
+            id: 2,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, sides $b = 4\\text{ cm}$, $c = 5\\text{ cm}$, and angle $\\widehat{A} = 30^\\circ$. Calculate the area $k = S$ (in $\\text{cm}^2$) of $\\triangle ABC$.",
+              answerK: 5,
+              hints: [
+                "Step 1: Use the triangle area formula $S = \\frac{1}{2}bc\\sin A$.",
+                "Step 2: Substitute $b = 4$, $c = 5$, and $\\sin 30^\\circ = \\frac{1}{2}$.",
+                "Step 3: Compute $S = \\frac{1}{2} \\cdot 4 \\cdot 5 \\cdot \\frac{1}{2} = 5$, so $k = 5$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "RFYM MJWT",
+              expectedPlaintext: "MATH HERO",
+              hints: [
+                "Step 1: Use $P = (C - 5) \\pmod{26}$ with key $k = 5$.",
+                "Step 2: Set the cipher wheel shift to $k = 5$ (outer $R = 17$ maps to inner $M = 12$).",
+                "Step 3: Reading all letters gives `MATH HERO`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate the decrypted English phrase (`MATH HERO`) into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["anh hùng toán học", "người hùng toán học", "siêu nhân toán học"],
+              displayExpectedTranslation: "Anh hùng Toán học",
+              hints: [
+                "Step 1: 'MATH' translates to 'Toán học'.",
+                "Step 2: 'HERO' translates to 'Anh hùng' (or 'Người hùng').",
+                "Step 3: Full Vietnamese phrase: 'Anh hùng Toán học'."
+              ]
+            }
+          },
+          {
+            id: 3,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "Triangle $ABC$ has side lengths $a = 13\\text{ cm}$, $b = 14\\text{ cm}$, and $c = 15\\text{ cm}$. Use Heron's formula and $S = p\\cdot r$ to find the inradius $k = r$ (in cm).",
+              answerK: 4,
+              hints: [
+                "Step 1: Find the semiperimeter $p = \\frac{13 + 14 + 15}{2} = 21\\text{ cm}$.",
+                "Step 2: By Heron's formula, $S = \\sqrt{21(21-13)(21-14)(21-15)} = \\sqrt{21\\cdot 8\\cdot 7\\cdot 6} = 84\\text{ cm}^2$.",
+                "Step 3: Using $r = \\frac{S}{p} = \\frac{84}{21}$, we obtain $k = 4$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "WXIQ GPYF",
+              expectedPlaintext: "STEM CLUB",
+              hints: [
+                "Step 1: Shift every ciphertext letter backward by $k = 4$ steps: $P = (C - 4) \\pmod{26}$.",
+                "Step 2: Set wheel shift to $k = 4$ (outer $W = 22$ maps to inner $S = 18$).",
+                "Step 3: Decrypted message is `STEM CLUB`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `STEM CLUB` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["câu lạc bộ stem", "clb stem"],
+              displayExpectedTranslation: "Câu lạc bộ STEM",
+              hints: [
+                "Step 1: 'CLUB' means 'Câu lạc bộ'.",
+                "Step 2: Keep 'STEM' intact.",
+                "Step 3: Full Vietnamese phrase: 'Câu lạc bộ STEM'."
+              ]
+            }
+          },
+          {
+            id: 4,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, side $a = 6\\sqrt{2}\\text{ cm}$, angle $\\widehat{A} = 45^\\circ$, and angle $\\widehat{B} = 30^\\circ$. Use the Law of Sines to find the length of side $k = b$ (in cm).",
+              answerK: 6,
+              hints: [
+                "Step 1: Apply the Law of Sines: $\\frac{b}{\\sin B} = \\frac{a}{\\sin A}$.",
+                "Step 2: Substitute $a = 6\\sqrt{2}$, $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, and $\\sin 30^\\circ = \\frac{1}{2}$.",
+                "Step 3: Solve $b = \\frac{6\\sqrt{2}\\cdot\\frac{1}{2}}{\\frac{\\sqrt{2}}{2}} = 6$, so $k = 6$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "MURJ QKE",
+              expectedPlaintext: "GOLD KEY",
+              hints: [
+                "Step 1: Apply $P = (C - 6) \\pmod{26}$ with $k = 6$.",
+                "Step 2: Align the wheel at $k = 6$ (outer $M = 12$ pairs with inner $G = 6$).",
+                "Step 3: The plaintext is `GOLD KEY`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `GOLD KEY` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["chìa khóa vàng", "chiếc chìa khóa vàng"],
+              displayExpectedTranslation: "Chìa khóa vàng",
+              hints: [
+                "Step 1: 'KEY' means 'Chìa khóa'.",
+                "Step 2: 'GOLD' means 'Vàng'.",
+                "Step 3: Full Vietnamese phrase: 'Chìa khóa vàng'."
+              ]
+            }
+          },
+          {
+            id: 5,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, sides $b = 5\\text{ cm}$, $c = 8\\text{ cm}$, and angle $\\widehat{A} = 60^\\circ$. Use the Law of Cosines to find the length of side $k = a$ (in cm).",
+              answerK: 7,
+              hints: [
+                "Step 1: Recall the Law of Cosines: $a^2 = b^2 + c^2 - 2bc\\cos A$.",
+                "Step 2: Substitute $b = 5$, $c = 8$, and $\\cos 60^\\circ = \\frac{1}{2}$: $a^2 = 25 + 64 - 2\\cdot 5\\cdot 8\\cdot\\frac{1}{2} = 49$.",
+                "Step 3: Take the positive square root: $a = \\sqrt{49} = 7$, giving $k = 7$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "ZTHYA ALHT",
+              expectedPlaintext: "SMART TEAM",
+              hints: [
+                "Step 1: Use $P = (C - 7) \\pmod{26}$ with $k = 7$.",
+                "Step 2: Set wheel shift to $k = 7$ (outer $Z = 25$ aligns with inner $S = 18$).",
+                "Step 3: The decrypted phrase is `SMART TEAM`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `SMART TEAM` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["đội thông minh", "nhóm thông minh", "đội chơi thông minh"],
+              displayExpectedTranslation: "Đội thông minh",
+              hints: [
+                "Step 1: 'TEAM' means 'Đội' (or 'Nhóm').",
+                "Step 2: 'SMART' means 'Thông minh'.",
+                "Step 3: Full Vietnamese phrase: 'Đội thông minh'."
+              ]
+            }
+          },
+          {
+            id: 6,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "Triangle $ABC$ has side lengths $a = 6\\text{ cm}$, $b = 8\\text{ cm}$, and $c = 10\\text{ cm}$. Calculate the inradius $k = r$ (in cm) using Heron's formula and $S = p\\cdot r$.",
+              answerK: 2,
+              hints: [
+                "Step 1: Compute the semiperimeter $p = \\frac{6 + 8 + 10}{2} = 12\\text{ cm}$.",
+                "Step 2: Calculate the area $S = \\sqrt{12(12-6)(12-8)(12-10)} = \\sqrt{576} = 24\\text{ cm}^2$.",
+                "Step 3: Since $S = p\\cdot r$, we get $k = r = \\frac{24}{12} = 2$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "QRGP EJGUV",
+              expectedPlaintext: "OPEN CHEST",
+              hints: [
+                "Step 1: Apply $P = (C - 2) \\pmod{26}$ with $k = 2$.",
+                "Step 2: Rotate the wheel to $k = 2$ (outer $Q = 16$ aligns with inner $O = 14$).",
+                "Step 3: The decrypted English text is `OPEN CHEST`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `OPEN CHEST` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["mở rương", "mở rương kho báu", "mở hòm kho báu"],
+              displayExpectedTranslation: "Mở rương kho báu",
+              hints: [
+                "Step 1: 'OPEN' means 'Mở'.",
+                "Step 2: 'CHEST' means 'Rương' (or 'Rương kho báu').",
+                "Step 3: Enter 'Mở rương' or 'Mở rương kho báu'."
+              ]
+            }
+          },
+          {
+            id: 7,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, side $b = 4\\sqrt{6}\\text{ cm}$, angle $\\widehat{B} = 60^\\circ$, and angle $\\widehat{C} = 45^\\circ$. Use the Law of Sines to find the length of side $k = c$ (in cm).",
+              answerK: 8,
+              hints: [
+                "Step 1: Apply the Law of Sines: $\\frac{c}{\\sin C} = \\frac{b}{\\sin B}$.",
+                "Step 2: Substitute $b = 4\\sqrt{6}$, $\\sin 45^\\circ = \\frac{\\sqrt{2}}{2}$, and $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$.",
+                "Step 3: Compute $c = \\frac{4\\sqrt{6}\\cdot\\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{3}}{2}} = \\frac{4\\sqrt{12}}{\\sqrt{3}} = 8$, so $k = 8$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "OWWL TCKS",
+              expectedPlaintext: "GOOD LUCK",
+              hints: [
+                "Step 1: Apply $P = (C - 8) \\pmod{26}$ with $k = 8$.",
+                "Step 2: Set wheel shift to $k = 8$ (outer $O = 14$ maps to inner $G = 6$).",
+                "Step 3: The decrypted message is `GOOD LUCK`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `GOOD LUCK` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["chúc may mắn", "may mắn", "chúc bạn may mắn"],
+              displayExpectedTranslation: "Chúc may mắn",
+              hints: [
+                "Step 1: 'GOOD LUCK' is a common English wish.",
+                "Step 2: In Vietnamese it means 'Chúc may mắn'.",
+                "Step 3: Enter 'Chúc may mắn'."
+              ]
+            }
+          },
+          {
+            id: 8,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "Triangle $ABC$ has sides $a = 10\\text{ cm}$, $b = 6\\text{ cm}$, and $c = 8\\text{ cm}$. Calculate the length of the median $k = m_a$ (in cm) drawn from vertex $A$ to side $BC$.",
+              answerK: 5,
+              hints: [
+                "Step 1: Recall the median formula in $\\triangle ABC$: $m_a^2 = \\frac{b^2 + c^2}{2} - \\frac{a^2}{4}$.",
+                "Step 2: Substitute $a = 10$, $b = 6$, and $c = 8$: $m_a^2 = \\frac{6^2 + 8^2}{2} - \\frac{10^2}{4} = 50 - 25 = 25$.",
+                "Step 3: Take the positive square root to get $k = m_a = 5$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "QTAJ RFYM",
+              expectedPlaintext: "LOVE MATH",
+              hints: [
+                "Step 1: Apply $P = (C - 5) \\pmod{26}$ with $k = 5$.",
+                "Step 2: Rotate the wheel to $k = 5$ (outer $Q = 16$ maps to inner $L = 11$).",
+                "Step 3: The plaintext is `LOVE MATH`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `LOVE MATH` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["yêu toán học", "yêu môn toán", "thích toán học", "tình yêu toán học"],
+              displayExpectedTranslation: "Yêu môn Toán",
+              hints: [
+                "Step 1: 'LOVE' means 'Yêu'.",
+                "Step 2: 'MATH' means 'Toán học' / 'Môn Toán'.",
+                "Step 3: Enter 'Yêu môn Toán' or 'Yêu toán học'."
+              ]
+            }
+          },
+          {
+            id: 9,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, sides $b = 4\\text{ cm}$, $c = 2\\text{ cm}$, and angle $\\widehat{A} = 30^\\circ$. Find the area $k = S$ (in $\\text{cm}^2$) of $\\triangle ABC$.",
+              answerK: 2,
+              hints: [
+                "Step 1: Recall the area formula $S = \\frac{1}{2}bc\\sin A$.",
+                "Step 2: Substitute $b = 4$, $c = 2$, and $\\sin 30^\\circ = \\frac{1}{2}$.",
+                "Step 3: Calculate $S = \\frac{1}{2} \\cdot 4 \\cdot 2 \\cdot \\frac{1}{2} = 2$, so $k = 2$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "VTWG UVCT",
+              expectedPlaintext: "TRUE STAR",
+              hints: [
+                "Step 1: Apply $P = (C - 2) \\pmod{26}$ with $k = 2$.",
+                "Step 2: Set wheel shift to $k = 2$ (outer $V = 21$ maps to inner $T = 19$).",
+                "Step 3: The decrypted phrase is `TRUE STAR`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `TRUE STAR` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["ngôi sao thực thụ", "ngôi sao đích thực", "ngôi sao thật sự"],
+              displayExpectedTranslation: "Ngôi sao thực thụ",
+              hints: [
+                "Step 1: 'STAR' means 'Ngôi sao'.",
+                "Step 2: 'TRUE' means 'Thực thụ' or 'Đích thực'.",
+                "Step 3: Full phrase: 'Ngôi sao thực thụ'."
+              ]
+            }
+          },
+          {
+            id: 10,
+            step1: {
+              title: "Step 1: Find the Decryption Key k",
+              promptHTML: "In triangle $ABC$, sides $a = 5\\text{ cm}$, $b = 6\\text{ cm}$, and $\\cos C = \\frac{3}{4}$. Use the Law of Cosines to find the length of side $k = c$ (in cm).",
+              answerK: 4,
+              hints: [
+                "Step 1: Recall the Law of Cosines for side $c$: $c^2 = a^2 + b^2 - 2ab\\cos C$.",
+                "Step 2: Substitute $a = 5$, $b = 6$, and $\\cos C = \\frac{3}{4}$: $c^2 = 25 + 36 - 2\\cdot 5\\cdot 6\\cdot\\frac{3}{4} = 61 - 45 = 16$.",
+                "Step 3: Take the positive square root: $c = \\sqrt{16} = 4$, giving $k = 4$."
+              ]
+            },
+            step2: {
+              title: "Step 2: Decrypt the Caesar Cipher",
+              ciphertext: "RIBX PIZIP",
+              expectedPlaintext: "NEXT LEVEL",
+              hints: [
+                "Step 1: Apply $P = (C - 4) \\pmod{26}$ with $k = 4$.",
+                "Step 2: Set wheel shift to $k = 4$ (outer $R = 17$ maps to inner $N = 13$).",
+                "Step 3: The decrypted message is `NEXT LEVEL`."
+              ]
+            },
+            step3: {
+              title: "Step 3: Translate & Unlock the Treasure Chest",
+              promptText: "Translate `NEXT LEVEL` into Vietnamese to unlock the Treasure Chest.",
+              acceptedTranslations: ["cấp độ tiếp theo", "màn tiếp theo", "bước tiếp theo", "trình độ tiếp theo"],
+              displayExpectedTranslation: "Cấp độ tiếp theo",
+              hints: [
+                "Step 1: 'NEXT' means 'Tiếp theo'.",
+                "Step 2: 'LEVEL' means 'Cấp độ' (or 'Màn').",
+                "Step 3: Full Vietnamese phrase: 'Cấp độ tiếp theo'."
+              ]
+            }
+          }
+        ]
       }
     };
 
     // =========================================================================
-    // TRẠNG THÁI TRÒ CHƠI (GAME STATE)
+    // TRẠNG THÁI TRÒ CHƠI (GAME STATE) & BỘ CHỌN ĐỀ THEO KHO DỮ LIỆU
     // =========================================================================
     function createInitialState() {
       return {
@@ -379,26 +1310,29 @@
         stations: {
           1: {
             status: "available", // "locked" | "available" | "completed"
+            problemSetIndex: 0,
             remainingSeconds: GAME_CONFIG.station1.durationSeconds,
             elapsedSeconds: 0,
             timedOut: false,
-            phase: 1, // 1 = English problem, 2 = 3 relay questions
-            relayIndex: 0, // 0, 1, 2
+            phase: 1,
+            relayIndex: 0,
             feedback: null
           },
           2: {
             status: "locked",
+            problemSetIndex: 0,
             remainingSeconds: GAME_CONFIG.station2.durationSeconds,
             elapsedSeconds: 0,
             timedOut: false,
             checklist: { s1: false, s2: false, s3: false, s4: false },
             diagonals: { AC: false, BD: false },
             scratchpad: { ab: "", bc: "", cd: "", da: "", diag: "", s1: "", s2: "" },
-            ruler: { x0: 140, y0: 455, angle: 0 }, // Vị trí thước mặc định (px)
+            ruler: { x0: 140, y0: 455, angle: 0 },
             feedback: null
           },
           3: {
             status: "locked",
+            problemSetIndex: 0,
             remainingSeconds: GAME_CONFIG.station3.durationSeconds,
             elapsedSeconds: 0,
             timedOut: false,
@@ -407,16 +1341,48 @@
           },
           4: {
             status: "locked",
+            problemSetIndex: 0,
             remainingSeconds: GAME_CONFIG.station4.durationSeconds,
             elapsedSeconds: 0,
             timedOut: false,
-            step: 1, // 1 = Find k, 2 = Caesar, 3 = Vietnamese translation
+            step: 1,
             wheelShift: 0,
             selectedCipherIdx: null,
             feedback: null
           }
         }
       };
+    }
+
+    function getStation1Active() {
+      const idx = state.stations[1].problemSetIndex || 0;
+      const cfg = GAME_CONFIG.station1;
+      if (idx === 0) {
+        return { phase1: cfg.phase1, questions: cfg.phase2.questions, totalSets: cfg.phase2Bank.nhanBiet.length };
+      }
+      const p1 = cfg.phase1Bank[idx % cfg.phase1Bank.length];
+      const q1 = { ...cfg.phase2Bank.nhanBiet[idx % cfg.phase2Bank.nhanBiet.length], index: 1 };
+      const q2 = { ...cfg.phase2Bank.thongHieu[idx % cfg.phase2Bank.thongHieu.length], index: 2 };
+      const q3 = { ...cfg.phase2Bank.vanDung[idx % cfg.phase2Bank.vanDung.length], index: 3 };
+      return { phase1: p1, questions: [q1, q2, q3], totalSets: cfg.phase2Bank.nhanBiet.length };
+    }
+
+    function getStation2Active() {
+      const idx = state.stations[2].problemSetIndex || 0;
+      const list = GAME_CONFIG.station2.problems;
+      return { ...list[idx % list.length], totalSets: list.length };
+    }
+
+    function getStation3Active() {
+      const idx = state.stations[3].problemSetIndex || 0;
+      const list = GAME_CONFIG.station3.problems;
+      return { ...list[idx % list.length], totalSets: list.length };
+    }
+
+    function getStation4Active() {
+      const idx = state.stations[4].problemSetIndex || 0;
+      const list = GAME_CONFIG.station4.problems;
+      return { ...list[idx % list.length], totalSets: list.length };
     }
 
     let state = createInitialState();
@@ -675,6 +1641,39 @@
       render();
     }
 
+    function switchStationProblem(stationId) {
+      const st = state.stations[stationId];
+      if (!st || st.status === "completed" || st.timedOut) return;
+      SoundFX.click();
+
+      let totalSets = 1;
+      if (stationId === 1) totalSets = getStation1Active().totalSets;
+      else if (stationId === 2) totalSets = getStation2Active().totalSets;
+      else if (stationId === 3) totalSets = getStation3Active().totalSets;
+      else if (stationId === 4) totalSets = getStation4Active().totalSets;
+
+      st.problemSetIndex = ((st.problemSetIndex || 0) + 1) % totalSets;
+      st.feedback = null;
+      state.activeHintReveal[stationId] = 0;
+
+      if (stationId === 1) {
+        st.phase = 1;
+        st.relayIndex = 0;
+      } else if (stationId === 2) {
+        st.checklist = { s1: false, s2: false, s3: false, s4: false };
+        st.diagonals = { AC: false, BD: false };
+        st.scratchpad = { ab: "", bc: "", cd: "", da: "", diag: "", s1: "", s2: "" };
+      } else if (stationId === 3) {
+        const active3 = getStation3Active();
+        st.sliderX = Math.min(1.5, Number((active3.widthCm / 2 - 0.5).toFixed(1)));
+      } else if (stationId === 4) {
+        st.step = 1;
+        st.wheelShift = 0;
+        st.selectedCipherIdx = null;
+      }
+      render();
+    }
+
     function completeStation(stationId) {
       const st = state.stations[stationId];
       st.status = "completed";
@@ -775,10 +1774,22 @@
         ? (isEn ? "Warning · Low Time" : "Cảnh báo · Sắp hết giờ")
         : (isEn ? "Time Remaining" : "Thời gian còn lại");
 
+      const totalSets = stationId === 1
+        ? getStation1Active().totalSets
+        : stationId === 2
+        ? getStation2Active().totalSets
+        : stationId === 3
+        ? getStation3Active().totalSets
+        : getStation4Active().totalSets;
+      const setIdx = (st.problemSetIndex || 0) % totalSets;
+      const switchBtnHTML = (st.status !== "completed" && !st.timedOut && totalSets > 1)
+        ? `<button type="button" id="btn-switch-problem" class="btn-action inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[#D5CFC2] bg-[#FAF8F3] hover:bg-[#EDE9DF] text-xs font-semibold text-[#132238] whitespace-nowrap">${isEn ? `Set ${setIdx + 1}/${totalSets} · Switch` : `Bộ đề ${setIdx + 1}/${totalSets} · Đổi đề`}</button>`
+        : "";
+
       return `
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#E2DDD2] mb-6">
           <div class="space-y-1.5">
-            <div class="flex items-center gap-3 text-xs sm:text-sm text-slate-500">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs sm:text-sm text-slate-500">
               <button type="button" id="btn-back-map" class="inline-flex items-center gap-1.5 font-semibold text-[#0F766E] hover:text-[#0D5E57] whitespace-nowrap">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
                 ${isEn ? "Back to Map" : "Quay lại Bản đồ"}
@@ -787,6 +1798,7 @@
               <span>${isEn ? "Station 04 / 04" : `Trạm 0${stationId} / 04`}</span>
               <span aria-hidden="true">·</span>
               <span>${escapeHTML(subtitle)}</span>
+              ${switchBtnHTML}
             </div>
             <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#132238] text-balance">${escapeHTML(title)}</h1>
           </div>
@@ -919,7 +1931,7 @@
       return `
         <div class="space-y-6">
           <!-- Expedition Header & Controls -->
-          <section class="bg-white border border-[#E2DDD2] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <section class="bg-white border border-[#E2DDD2] rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative">
             <div class="max-w-2xl space-y-2">
               <div class="text-xs sm:text-sm font-medium text-slate-500 flex flex-wrap items-center gap-2">
                 <span>Hành trình 4 trạm thử thách</span>
@@ -1132,10 +2144,11 @@
     // =========================================================================
     function renderStation1() {
       const cfg = GAME_CONFIG.station1;
+      const active = getStation1Active();
       const st = state.stations[1];
       const currentHints = st.phase === 1
-        ? cfg.phase1.hints
-        : cfg.phase2.questions[st.relayIndex].hints;
+        ? active.phase1.hints
+        : active.questions[st.relayIndex].hints;
       const hintTitle = st.phase === 1
         ? "Hướng dẫn giải · Giai đoạn 1"
         : `Hướng dẫn giải · Câu ${st.relayIndex + 1}/3`;
@@ -1146,7 +2159,7 @@
           <div class="bg-amber-50 border border-amber-300 rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 class="font-display text-2xl font-bold text-amber-900">Xuất sắc! Đã vượt qua Trạm 1</h2>
             <p class="text-sm sm:text-base text-amber-900/90">
-              Đội chơi đã mở khóa chìa khóa số chẵn (<strong class="font-mono">${cfg.phase1.answer}</strong>) và hoàn thành cả 3 thử thách tiếp sức Lượng giác trong <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>.
+              Đội chơi đã mở khóa chìa khóa số chẵn (<strong class="font-mono">${active.phase1.answer}</strong>) và hoàn thành cả 3 thử thách tiếp sức Toán 11 trong <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
               <button type="button" id="btn-s1-next" class="btn-action px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#0D5E57] text-white font-semibold text-sm sm:text-base">
@@ -1163,17 +2176,17 @@
           <div class="bg-white border border-[#E2DDD2] rounded-2xl p-6 sm:p-8 space-y-6">
             <div>
               <div class="text-xs font-semibold text-[#0F766E] mb-1">Giai đoạn 1 / 2 · Chìa khóa khởi động</div>
-              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#132238]">${escapeHTML(cfg.phase1.title)}</h2>
+              <h2 class="font-display text-xl sm:text-2xl font-bold text-[#132238]">${escapeHTML(active.phase1.title)}</h2>
             </div>
 
             <div class="p-5 sm:p-6 rounded-xl bg-[#F7F5EF] border border-[#E2DDD2] text-base sm:text-lg text-[#132238] leading-relaxed font-medium">
-              ${cfg.phase1.promptHTML}
+              ${active.phase1.promptHTML}
             </div>
 
             <form id="form-s1-p1" class="space-y-4">
               <div>
                 <label for="input-s1-p1" class="block text-sm font-semibold text-[#132238] mb-2">
-                  Nhập kết quả (${escapeHTML(cfg.phase1.unitLabel)}) để mở khóa Giai đoạn 2:
+                  Nhập kết quả (${escapeHTML(active.phase1.unitLabel)}) để mở khóa Giai đoạn 2:
                 </label>
                 <div class="flex flex-col sm:flex-row gap-3">
                   <input id="input-s1-p1" type="number" step="1" required placeholder="Nhập một số nguyên chẵn..." class="flex-1 px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
@@ -1187,17 +2200,17 @@
           </div>
         `;
       } else {
-        const q = cfg.phase2.questions[st.relayIndex];
+        const q = active.questions[st.relayIndex];
         stageHTML = `
           <div class="bg-white border border-[#E2DDD2] rounded-2xl p-6 sm:p-8 space-y-6">
             <div>
-              <div class="text-xs font-semibold text-[#0F766E] mb-1">Giai đoạn 2 / 2 · Tiếp sức Lượng giác</div>
+              <div class="text-xs font-semibold text-[#0F766E] mb-1">Giai đoạn 2 / 2 · Tiếp sức Toán 11 HK1</div>
               <h2 class="font-display text-xl sm:text-2xl font-bold text-[#132238]">${escapeHTML(cfg.phase2.title)}</h2>
             </div>
 
             <!-- 3-Step Relay Progress -->
             <div class="grid grid-cols-3 gap-3">
-              ${cfg.phase2.questions.map((item, idx) => {
+              ${active.questions.map((item, idx) => {
                 const isDone = idx < st.relayIndex;
                 const isCurr = idx === st.relayIndex;
                 return `
@@ -1249,7 +2262,7 @@
     }
 
     function bindStation1Events() {
-      const cfg = GAME_CONFIG.station1;
+      const active = getStation1Active();
       const st = state.stations[1];
 
       const f1 = document.getElementById("form-s1-p1");
@@ -1259,13 +2272,13 @@
           const val = Number(document.getElementById("input-s1-p1").value.trim());
           if (!Number.isFinite(val)) return;
 
-          if (cfg.phase1.requireEven && val % 2 !== 0) {
+          if (active.phase1.requireEven && val % 2 !== 0) {
             SoundFX.error();
             st.feedback = { type: "error", message: `Số ${val} là số lẻ! Gợi ý: Chìa khóa phải là một số nguyên chẵn.` };
             render();
             return;
           }
-          if (Math.abs(val - cfg.phase1.answer) < 1e-6) {
+          if (Math.abs(val - active.phase1.answer) < 1e-6) {
             SoundFX.success();
             st.phase = 2;
             st.relayIndex = 0;
@@ -1274,7 +2287,7 @@
             render();
           } else {
             SoundFX.error();
-            st.feedback = { type: "error", message: "Chưa đúng giá trị của $a^2 - 36$. Hãy kiểm tra lại Định lý Côsin và dấu phép tính." };
+            st.feedback = { type: "error", message: "Giá trị chưa đúng. Hãy kiểm tra lại công thức và các bước tính trong phần gợi ý." };
             render();
           }
         });
@@ -1285,9 +2298,9 @@
         f2.addEventListener("submit", (e) => {
           e.preventDefault();
           const val = Number(document.getElementById("input-s1-p2").value.trim());
-          const q = cfg.phase2.questions[st.relayIndex];
+          const q = active.questions[st.relayIndex];
           if (Math.abs(val - q.answer) < 1e-4) {
-            if (st.relayIndex < cfg.phase2.questions.length - 1) {
+            if (st.relayIndex < active.questions.length - 1) {
               SoundFX.success();
               st.relayIndex += 1;
               st.feedback = null;
@@ -1316,8 +2329,9 @@
     // =========================================================================
     function renderStation2() {
       const cfg = GAME_CONFIG.station2;
+      const active = getStation2Active();
       const st = state.stations[2];
-      const exactArea = getPolygonExactArea(cfg.vertices);
+      const exactArea = getPolygonExactArea(active.vertices);
 
       return `
         <div>
@@ -1329,7 +2343,7 @@
               <div class="bg-white border border-[#E2DDD2] rounded-2xl p-4 sm:p-5 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h2 class="font-display text-lg font-bold text-[#132238]">Bản đồ mảnh đất thực tế &amp; Thước thẳng ảo</h2>
+                    <h2 class="font-display text-lg font-bold text-[#132238]">${escapeHTML(active.title)} &amp; Thước thẳng ảo</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Kéo chốt tròn 2 đầu để đặt gốc 0 cm và xoay thước · Kéo thân thước để di chuyển</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
@@ -1423,7 +2437,7 @@
                 ` : ""}
               </section>
 
-              ${renderHintsPanel(2, cfg.hints, "Hướng dẫn giải từng bước")}
+              ${renderHintsPanel(2, active.hints, "Hướng dẫn giải từng bước")}
             </div>
           </div>
 
@@ -1434,6 +2448,7 @@
 
     function bindStation2Events() {
       const cfg = GAME_CONFIG.station2;
+      const active = getStation2Active();
       const st = state.stations[2];
 
       document.querySelectorAll("[data-check-step]").forEach(cb => {
@@ -1487,7 +2502,7 @@
             return;
           }
           const val = Number(document.getElementById("input-s2-area").value.trim());
-          const exactArea = getPolygonExactArea(cfg.vertices);
+          const exactArea = getPolygonExactArea(active.vertices);
           const diffPct = Math.abs(val - exactArea) / exactArea * 100;
           if (diffPct <= cfg.tolerancePercent) {
             st.feedback = null;
@@ -1621,9 +2636,10 @@
       if (!canvas) return;
       const ctx = canvas.getContext("2d");
       const cfg = GAME_CONFIG.station2;
+      const active = getStation2Active();
       const st = state.stations[2];
       const PX = cfg.pxPerCm;
-      const verts = cfg.vertices.map(v => ({ label: v.label, px: v.x * PX, py: v.y * PX }));
+      const verts = active.vertices.map(v => ({ label: v.label, px: v.x * PX, py: v.y * PX }));
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -1784,9 +2800,10 @@
     // TRẠM 3: XƯỞNG CHẾ TẠO TỐI ƯU (TOÁN 12)
     // =========================================================================
     function buildStation3VisualSVG(xVal) {
-      const L = GAME_CONFIG.station3.lengthCm; // 24
-      const W = GAME_CONFIG.station3.widthCm;  // 15
-      const scale = 15; // 1 cm = 15 px -> 360 x 225 px
+      const active = getStation3Active();
+      const L = active.lengthCm;
+      const W = active.widthCm;
+      const scale = Math.min(360 / L, 225 / W);
       const svgW = L * scale;
       const svgH = W * scale;
       const cut = xVal * scale;
@@ -1829,9 +2846,11 @@
     }
 
     function buildIsometricBoxSVG(xVal, L, W) {
-      const bL = (L - 2 * xVal) * 5.2;
-      const bW = (W - 2 * xVal) * 5.2;
-      const h = xVal * 9.5;
+      const isoPlanScale = Math.min(5.2, 220 / ((L + W) * 0.866));
+      const hScale = Math.min(9.5, 58 / (W / 2));
+      const bL = (L - 2 * xVal) * isoPlanScale;
+      const bW = (W - 2 * xVal) * isoPlanScale;
+      const h = xVal * hScale;
       const cx = 140;
       const cy = 155;
       const cos30 = 0.866;
@@ -1870,7 +2889,10 @@
 
     function renderStation3() {
       const cfg = GAME_CONFIG.station3;
+      const active = getStation3Active();
       const st = state.stations[3];
+      const maxSlider = Number((active.widthCm / 2 - 0.5).toFixed(1));
+      const clampedX = Math.max(0.5, Math.min(maxSlider, st.sliderX));
 
       return `
         <div>
@@ -1880,20 +2902,20 @@
             <div class="lg:col-span-7 space-y-5">
               <div class="bg-white border border-[#E2DDD2] rounded-2xl p-6 sm:p-8 space-y-6">
                 <div class="p-5 rounded-xl bg-[#F7F5EF] border border-[#E2DDD2] text-sm sm:text-base text-[#132238] leading-relaxed">
-                  ${cfg.promptHTML}
+                  ${active.promptHTML}
                 </div>
 
                 <!-- Interactive Slider + Dynamic SVG -->
                 <div class="space-y-4">
                   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <label for="slider-s3-x" class="text-sm font-semibold text-[#132238]">
-                      Thử nghiệm vết cắt: <span id="label-s3-x" class="font-mono text-[#0F766E] font-bold tabular-nums">x = ${st.sliderX.toFixed(1)} cm</span>
+                      Thử nghiệm vết cắt: <span id="label-s3-x" class="font-mono text-[#0F766E] font-bold tabular-nums">x = ${clampedX.toFixed(1)} cm</span>
                     </label>
-                    <span class="text-xs text-slate-500">Điều kiện hình học: $0 < x < ${(cfg.widthCm / 2).toFixed(1)}$</span>
+                    <span class="text-xs text-slate-500">Điều kiện hình học: $0 < x < ${(active.widthCm / 2).toFixed(1).replace('.', '{,}')}$</span>
                   </div>
-                  <input id="slider-s3-x" type="range" min="0.5" max="${(cfg.widthCm / 2 - 0.5).toFixed(1)}" step="0.1" value="${st.sliderX}" class="stem-slider w-full" />
+                  <input id="slider-s3-x" type="range" min="0.5" max="${maxSlider}" step="0.1" value="${clampedX}" class="stem-slider w-full" />
                   <div id="s3-visual-container">
-                    ${buildStation3VisualSVG(st.sliderX)}
+                    ${buildStation3VisualSVG(clampedX)}
                   </div>
                 </div>
 
@@ -1901,7 +2923,7 @@
                   <div class="bg-amber-50 border border-amber-300 rounded-2xl p-6 space-y-3">
                     <h3 class="font-display text-xl font-bold text-amber-900">Tuyệt vời! Đã hoàn thành Trạm 3</h3>
                     <p class="text-sm text-amber-900/90">
-                      Kích thước vết cắt tối ưu là <strong class="font-mono">x = ${cfg.optimalX} cm</strong> và thể tích lớn nhất là <strong class="font-mono">V<sub>max</sub> = ${cfg.maxVolume} cm³</strong> (hoàn thành trong <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>).
+                      Kích thước vết cắt tối ưu là <strong class="font-mono">x = ${active.optimalX} cm</strong> và thể tích lớn nhất là <strong class="font-mono">V<sub>max</sub> = ${active.maxVolume} cm³</strong> (hoàn thành trong <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>).
                     </p>
                     <div class="flex flex-wrap gap-3 pt-1">
                       <button type="button" id="btn-s3-next" class="btn-action px-6 py-2.5 rounded-xl bg-[#0F766E] hover:bg-[#0D5E57] text-white font-semibold text-sm">
@@ -1917,11 +2939,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label for="input-s3-x" class="block text-sm font-semibold text-[#132238] mb-1.5">Cạnh vết cắt tối ưu $x$ (cm):</label>
-                        <input id="input-s3-x" type="number" step="any" required placeholder="VD: 3" class="w-full px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
+                        <input id="input-s3-x" type="number" step="any" required placeholder="VD: ${active.optimalX}" class="w-full px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
                       </div>
                       <div>
                         <label for="input-s3-v" class="block text-sm font-semibold text-[#132238] mb-1.5">Thể tích lớn nhất $V_{\\max}$ (cm³):</label>
-                        <input id="input-s3-v" type="number" step="any" required placeholder="VD: 486" class="w-full px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
+                        <input id="input-s3-v" type="number" step="any" required placeholder="Nhập thể tích..." class="w-full px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
                       </div>
                     </div>
                     <button type="submit" class="btn-action w-full sm:w-auto px-6 py-3 rounded-xl bg-[#0F766E] hover:bg-[#0D5E57] text-white font-semibold text-sm sm:text-base">
@@ -1934,7 +2956,7 @@
             </div>
 
             <div class="lg:col-span-5">
-              ${renderHintsPanel(3, cfg.hints, "Hướng dẫn giải từng bước")}
+              ${renderHintsPanel(3, active.hints, "Hướng dẫn giải từng bước")}
             </div>
           </div>
 
@@ -1944,7 +2966,7 @@
     }
 
     function bindStation3Events() {
-      const cfg = GAME_CONFIG.station3;
+      const active = getStation3Active();
       const st = state.stations[3];
 
       const slider = document.getElementById("slider-s3-x");
@@ -1965,14 +2987,14 @@
           const xVal = Number(document.getElementById("input-s3-x").value.trim());
           const vVal = Number(document.getElementById("input-s3-v").value.trim());
 
-          if (Math.abs(xVal - cfg.optimalX) < 1e-4 && Math.abs(vVal - cfg.maxVolume) < 1e-2) {
+          if (Math.abs(xVal - active.optimalX) < 1e-4 && Math.abs(vVal - active.maxVolume) < 1e-2) {
             st.feedback = null;
             completeStation(3);
           } else {
             SoundFX.error();
             st.feedback = {
               type: "error",
-              message: "Thông số $x$ hoặc $V_{\\max}$ chưa chính xác. Hãy kiểm tra lại nghiệm của $V'(x) = 0$ trong khoảng $(0; 7.5)$ và thế lại vào $V(x)$."
+              message: `Thông số $x$ hoặc $V_{\\max}$ chưa chính xác. Hãy kiểm tra lại nghiệm của $V'(x) = 0$ trong khoảng $(0; ${(active.widthCm / 2).toString().replace('.', '{,}')})$ và thế lại vào $V(x)$.`
             };
             render();
           }
@@ -2053,14 +3075,15 @@
 
     function renderStation4() {
       const cfg = GAME_CONFIG.station4;
+      const active = getStation4Active();
       const st = state.stations[4];
       const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
       const currentHints = st.step === 1
-        ? cfg.step1.hints
+        ? active.step1.hints
         : st.step === 2
-        ? cfg.step2.hints
-        : cfg.step3.hints;
+        ? active.step2.hints
+        : active.step3.hints;
       const hintTitle = `Step-by-Step Hints · Step ${st.step}/3`;
 
       let pipelineHTML = "";
@@ -2069,7 +3092,7 @@
           <div class="bg-amber-50 border border-amber-300 rounded-2xl p-6 sm:p-8 space-y-4">
             <h2 class="font-display text-2xl font-bold text-amber-900">Treasure Chest Unlocked!</h2>
             <p class="text-sm sm:text-base text-amber-900/90">
-              Your team decrypted the secret message <strong>"${cfg.step2.expectedPlaintext}"</strong> (${cfg.step3.displayExpectedTranslation}) in <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>.
+              Your team decrypted the secret message <strong>"${escapeHTML(active.step2.expectedPlaintext)}"</strong> (${escapeHTML(active.step3.displayExpectedTranslation)}) in <strong class="font-mono tabular-nums">${formatTime(st.elapsedSeconds)}</strong>.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
               <button type="button" id="btn-s4-victory" class="btn-action px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm sm:text-base">
@@ -2108,9 +3131,9 @@
 
             ${st.step === 1 ? `
               <div class="space-y-4">
-                <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(cfg.step1.title)}</h2>
+                <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(active.step1.title)}</h2>
                 <div class="p-5 rounded-xl bg-[#F7F5EF] border border-[#E2DDD2] text-base text-[#132238] leading-relaxed">
-                  ${cfg.step1.promptHTML}
+                  ${active.step1.promptHTML}
                 </div>
                 <form id="form-s4-step1" class="flex flex-col sm:flex-row gap-3">
                   <input id="input-s4-k" type="number" step="1" required placeholder="Enter key k..." class="flex-1 px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white font-mono text-lg font-bold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
@@ -2122,14 +3145,14 @@
             ` : st.step === 2 ? `
               <div class="space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(cfg.step2.title)}</h2>
-                  <span class="text-xs font-semibold text-[#0F766E]">Unlocked Key: k = ${cfg.step1.answerK}</span>
+                  <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(active.step2.title)}</h2>
+                  <span class="text-xs font-semibold text-[#0F766E]">Unlocked Key: k = ${active.step1.answerK}</span>
                 </div>
 
                 <!-- Ciphertext Box -->
                 <div class="p-5 rounded-xl bg-[#132238] text-white text-center space-y-1.5">
                   <div class="text-xs text-slate-300 font-medium">Ciphertext to Decrypt · Formula $P = (C - k) \\pmod{26}$</div>
-                  <div class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-amber-300">${escapeHTML(cfg.step2.ciphertext)}</div>
+                  <div class="font-mono text-2xl sm:text-3xl font-extrabold tracking-[0.2em] text-amber-300">${escapeHTML(active.step2.ciphertext)}</div>
                 </div>
 
                 <!-- Interactive Caesar Wheel & Reference Table -->
@@ -2176,11 +3199,11 @@
               </div>
             ` : `
               <div class="space-y-4">
-                <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(cfg.step3.title)}</h2>
+                <h2 class="font-display text-xl font-bold text-[#132238]">${escapeHTML(active.step3.title)}</h2>
                 <div class="p-5 rounded-xl bg-[#F7F5EF] border border-[#E2DDD2] space-y-2">
                   <div class="text-xs font-semibold text-[#0F766E]">Decrypted English Message:</div>
-                  <div class="font-mono text-2xl font-extrabold text-[#132238] tracking-wider">${escapeHTML(cfg.step2.expectedPlaintext)}</div>
-                  <p class="text-sm text-slate-600 pt-1">${escapeHTML(cfg.step3.promptText)}</p>
+                  <div class="font-mono text-2xl font-extrabold text-[#132238] tracking-wider">${escapeHTML(active.step2.expectedPlaintext)}</div>
+                  <p class="text-sm text-slate-600 pt-1">${escapeHTML(active.step3.promptText)}</p>
                 </div>
 
                 <form id="form-s4-step3" class="space-y-3">
@@ -2188,7 +3211,7 @@
                     Enter the Vietnamese Translation:
                   </label>
                   <div class="flex flex-col sm:flex-row gap-3">
-                    <input id="input-s4-vi" type="text" required placeholder="E.g.: Chào mừng thầy..." class="flex-1 px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white text-base font-semibold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
+                    <input id="input-s4-vi" type="text" required placeholder="Enter Vietnamese translation..." class="flex-1 px-4 py-3 rounded-xl border border-[#D5CFC2] bg-white text-base font-semibold text-[#132238] focus:outline-none focus:border-[#0F766E]" />
                     <button type="submit" class="btn-action px-6 py-3 rounded-xl bg-[#D97706] hover:bg-[#B45309] text-white font-semibold text-sm sm:text-base whitespace-nowrap">
                       Unlock Treasure Chest
                     </button>
@@ -2215,7 +3238,7 @@
     }
 
     function bindStation4Events() {
-      const cfg = GAME_CONFIG.station4;
+      const active = getStation4Active();
       const st = state.stations[4];
 
       const f1 = document.getElementById("form-s4-step1");
@@ -2223,7 +3246,7 @@
         f1.addEventListener("submit", (e) => {
           e.preventDefault();
           const val = Number(document.getElementById("input-s4-k").value.trim());
-          if (Math.abs(val - cfg.step1.answerK) < 1e-6) {
+          if (Math.abs(val - active.step1.answerK) < 1e-6) {
             SoundFX.success();
             st.step = 2;
             st.feedback = null;
@@ -2231,7 +3254,7 @@
             render();
           } else {
             SoundFX.error();
-            st.feedback = { type: "error", message: "Incorrect value for $k$. Check $y' = 0$ and evaluate $y$ at the local minimum $x = 1$." };
+            st.feedback = { type: "error", message: "Incorrect value for $k$. Please review the step-by-step hints and check your calculation." };
             render();
           }
         });
@@ -2269,7 +3292,7 @@
         f2.addEventListener("submit", (e) => {
           e.preventDefault();
           const raw = document.getElementById("input-s4-plain").value.trim().toUpperCase().replace(/\s+/g, " ");
-          if (raw === cfg.step2.expectedPlaintext.toUpperCase()) {
+          if (raw === active.step2.expectedPlaintext.toUpperCase()) {
             SoundFX.success();
             st.step = 3;
             st.feedback = null;
@@ -2277,7 +3300,7 @@
             render();
           } else {
             SoundFX.error();
-            st.feedback = { type: "error", message: "Plaintext does not match. Set the wheel shift to k = 3 (outer Z aligns with inner W) and read each character carefully." };
+            st.feedback = { type: "error", message: `Plaintext does not match. Set the wheel shift to k = ${active.step1.answerK} and read each character carefully.` };
             render();
           }
         });
@@ -2288,7 +3311,7 @@
         f3.addEventListener("submit", (e) => {
           e.preventDefault();
           const norm = normalizeVietnamese(document.getElementById("input-s4-vi").value);
-          const accepted = cfg.step3.acceptedTranslations.map(normalizeVietnamese);
+          const accepted = active.step3.acceptedTranslations.map(normalizeVietnamese);
           if (accepted.includes(norm)) {
             st.feedback = null;
             completeStation(4);
@@ -2297,7 +3320,7 @@
             startConfetti();
           } else {
             SoundFX.error();
-            st.feedback = { type: "error", message: "Translation is not quite right. Hint: Translate both 'WELCOME' and the teacher's initials 'NTH' (Thầy Nguyễn Thành Hưng)." };
+            st.feedback = { type: "error", message: `Translation is not quite right. Hint: Translate "${active.step2.expectedPlaintext}" into Vietnamese (open hints if needed).` };
             render();
           }
         });
@@ -2344,8 +3367,12 @@
         return { id, name: cfg.name, elapsed: st.elapsedSeconds, limit: cfg.durationSeconds };
       });
       const totalElapsed = rows.reduce((acc, r) => acc + r.elapsed, 0);
-      const exactArea = getPolygonExactArea(GAME_CONFIG.station2.vertices).toFixed(2);
-      const speechText = `Good morning, respected Judges and teachers! We are ${state.teamName} in Teacher Nguyen Thanh Hung's STEM Mathematics challenge. Today, we successfully completed all four STEM Mathematics stations in ${formatTime(totalElapsed)}. At Station 1, we solved the triangle problem using the Law of Cosines to find the even key 40 and completed the trigonometric relay. At Station 2, we measured the irregular quadrilateral land plot with our virtual ruler and applied Heron's Formula to determine its area of approximately ${exactArea} square centimeters. At Station 3, using derivatives, we optimized a 24 by 15 centimeter sheet to build an open box with a maximum volume of 486 cubic centimeters at x equals 3 centimeters. Finally, at Station 4 (our English Cryptography Station), we found the local minimum key k equals 3 and decrypted the Caesar cipher into "${GAME_CONFIG.station4.step2.expectedPlaintext}" — Welcome Teacher Nguyen Thanh Hung. Thank you for listening!`;
+      const s1Active = getStation1Active();
+      const s2Active = getStation2Active();
+      const s3Active = getStation3Active();
+      const s4Active = getStation4Active();
+      const exactArea = getPolygonExactArea(s2Active.vertices).toFixed(2);
+      const speechText = `Good morning, respected Judges and teachers! We are ${state.teamName} in Teacher Nguyen Thanh Hung's STEM Mathematics challenge. Today, we successfully completed all four STEM Mathematics stations in ${formatTime(totalElapsed)}. At Station 1, we unlocked the even integer key ${s1Active.phase1.answer} and completed the Grade 11 Mathematics relay. At Station 2, we measured the irregular quadrilateral land plot with our virtual ruler and applied Heron's Formula to determine its area of approximately ${exactArea} square centimeters. At Station 3, using derivatives, we optimized a ${s3Active.lengthCm} by ${s3Active.widthCm} centimeter sheet to build an open box with a maximum volume of ${s3Active.maxVolume} cubic centimeters at x equals ${s3Active.optimalX} centimeters. Finally, at Station 4 (our English Cryptography Station), we found the mathematical shift key k equals ${s4Active.step1.answerK} and decrypted the Caesar cipher into "${s4Active.step2.expectedPlaintext}" (${s4Active.step3.displayExpectedTranslation}). Thank you for listening!`;
 
       return `
         <div class="space-y-6">
@@ -2428,10 +3455,10 @@
 
               <div class="p-4 rounded-xl bg-[#F7F5EF] border border-[#E2DDD2] text-xs sm:text-sm text-slate-600 space-y-1.5">
                 <div class="font-bold text-[#132238]">Gợi ý tóm tắt tiếng Việt để trình bày song ngữ:</div>
-                <p>1. <strong>Trạm 1:</strong> Dùng Định lý Côsin tìm chìa khóa chẵn 40 và hoàn thành chuỗi 3 câu lượng giác.</p>
-                <p>2. <strong>Trạm 2:</strong> Đo thực nghiệm 4 cạnh + đường chéo bằng thước thẳng ảo, tính diện tích mảnh đất bằng công thức Heron ($\approx ${exactArea}\\text{ cm}^2$).</p>
-                <p>3. <strong>Trạm 3:</strong> Dùng đạo hàm tìm kích thước cắt tối ưu $x = 3\\text{ cm}$ để hộp có thể tích cực đại $V_{\\max} = 486\\text{ cm}^3$.</p>
-                <p>4. <strong>Trạm 4:</strong> Tìm cực tiểu $k = 3$, giải mã Caesar thông điệp <em>WELCOME NTH – Chào mừng thầy Nguyễn Thành Hưng</em>.</p>
+                <p>1. <strong>Trạm 1:</strong> Tìm chìa khóa số chẵn ${s1Active.phase1.answer} và hoàn thành chuỗi 3 câu tiếp sức Toán 11.</p>
+                <p>2. <strong>Trạm 2:</strong> Đo thực nghiệm 4 cạnh + đường chéo bằng thước thẳng ảo, tính diện tích mảnh đất bằng công thức Heron ($\\approx ${exactArea}\\text{ cm}^2$).</p>
+                <p>3. <strong>Trạm 3:</strong> Dùng đạo hàm tìm kích thước cắt tối ưu $x = ${s3Active.optimalX}\\text{ cm}$ để hộp có thể tích cực đại $V_{\\max} = ${s3Active.maxVolume}\\text{ cm}^3$.</p>
+                <p>4. <strong>Trạm 4:</strong> Tìm khóa $k = ${s4Active.step1.answerK}$, giải mã Caesar thông điệp <em>${escapeHTML(s4Active.step2.expectedPlaintext)} – ${escapeHTML(s4Active.step3.displayExpectedTranslation)}</em>.</p>
               </div>
             </section>
           </div>
@@ -2552,6 +3579,9 @@
     function bindSharedStationEvents(stationId) {
       const backBtn = document.getElementById("btn-back-map");
       if (backBtn) backBtn.addEventListener("click", () => navigateTo("map"));
+
+      const switchBtn = document.getElementById("btn-switch-problem");
+      if (switchBtn) switchBtn.addEventListener("click", () => switchStationProblem(stationId));
 
       const hintBtn = document.getElementById("btn-next-hint");
       if (hintBtn) {
